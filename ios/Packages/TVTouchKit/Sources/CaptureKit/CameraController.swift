@@ -276,6 +276,12 @@ public struct AutoFrameController: AutoFrameCamera, FocusCamera, ExposureControl
         try await camera.lockFocus(at: Double(p))
         return Double(p)
     }
+    /// Whole-frame focus measure; `CalibrationSession` wraps this camera in `QuadSharpnessCamera`
+    /// to measure over the screen quad instead.
+    public func measureSharpness() async throws -> Double {
+        let (img, _) = try await camera.latestGray(after: clock.nowUs())
+        return SharpnessMetric.varianceOfLaplacian(img)
+    }
     public func meterAndLock(at point: Point2) async throws {
         try await camera.meterAndLock(at: point)
     }

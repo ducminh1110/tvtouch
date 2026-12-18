@@ -44,14 +44,16 @@ jobs:
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DSourceDir="$((Resolve-Path ..\out\host-win-x64).Path)" /O"..\out\installer" installer\windows\TVTouchHost.iss
       - name: Linux .deb
         if: runner.os == 'Linux'
-        run: bash installer/linux/build-deb.sh ../out/host-linux-x64 ../out/installer
+        run: bash installer/linux/build-deb.sh 1.0.${{ github.run_number }}   # args: VERSION; writes ../out/*.deb
       - name: macOS .dmg (unsigned)
         if: runner.os == 'macOS'
-        run: bash installer/macos/build-dmg.sh ../out/host-osx-arm64 ../out/installer
+        run: bash installer/macos/build-dmg.sh 1.0.${{ github.run_number }} osx-arm64   # args: VERSION RID; writes ../out/*.dmg
 
       - uses: actions/upload-artifact@v4
         with:
           name: tvtouch-host-${{ matrix.rid }}
           path: |
             out/installer/*
+            out/*.deb
+            out/*.dmg
             out/host-${{ matrix.rid }}/**
