@@ -1,0 +1,67 @@
+{
+  "description": "Datagram mã hoá bằng udpKey/udpSalt của crypto_session.sessions[0]. protocol.md §5.",
+  "udpKeyHex": "666cd9c300aa6323211606604c29c5ee8a582a82201a7a6118345b32d4d1ed15",
+  "udpSaltHex": "2ae37d63",
+  "datagrams": [
+    {
+      "name": "heartbeat_empty",
+      "plainHex": "545401040100000040420f000000000000",
+      "nonceHex": "2ae37d630100000000000000",
+      "datagramHex": "545401040100000042d32b0becefc5037a94e3d0693a298cb044f10c69fac5600a"
+    },
+    {
+      "name": "single_down",
+      "plainHex": "54540100020000005b830f000000000001000100800040c8ff7800",
+      "nonceHex": "2ae37d630200000000000000",
+      "datagramHex": "5454010002000000282309ebefda0d5e8c56b6d5375c942963cfc58a2a0fe39db7f9459a6bdc7a913cbe17"
+    },
+    {
+      "name": "two_points_move",
+      "plainHex": "545401000300000075c40f000000000002000284807440fa005f000101e80300fab4038c00",
+      "nonceHex": "2ae37d630300000000000000",
+      "datagramHex": "545401000300000000fea216699abd72944022970d40b684f106be76c2d8a38278a37e1f2fe1a1b8622d415fb2f5e4cb3b7e204b9b"
+    },
+    {
+      "name": "hover_and_up",
+      "plainHex": "545401000400000090051000000000000202000000ffff5a190000000384807440c8ff7800",
+      "nonceHex": "2ae37d630400000000000000",
+      "datagramHex": "5454010004000000c94369861da36dc5a37c6ee4d77194efc9f1f90f6d904c1f86831fab466c104d47645b366d1255cdb8a81f81a6"
+    },
+    {
+      "name": "paused",
+      "plainHex": "5454010105000000ab4610000000000000",
+      "nonceHex": "2ae37d630500000000000000",
+      "datagramHex": "545401010500000060dd33b6176c2c1916f1b2f43fd79bb0f298284181ca24ec6f"
+    },
+    {
+      "name": "calibrating_flag",
+      "plainHex": "5454010606000000c58710000000000000",
+      "nonceHex": "2ae37d630600000000000000",
+      "datagramHex": "54540106060000005b5a7f89941617d94624a8b8ce26bae5c30e84f12d99de6386"
+    },
+    {
+      "name": "max_ten_points",
+      "plainHex": "54540100feffffffefcdab89674523010a00000000ffff000064000101991966e61914650002023233cdcc322866000303cb4c34b34b3c6700040064669b99645068000501fd7f02807d64690006029699696696786a0007032fb3d04caf8c6b000800c8cc3733c8a06c00090161e69e19e1b46d00",
+      "nonceHex": "2ae37d63feffffff00000000",
+      "datagramHex": "54540100feffffffd57d4dc5f64682cbcb5f25f1ca7f7005615c94d25d33f2062a518439eade22adcd5417e4546a13c8c85d12816342e2ddf03b83444d60de57b8a343c8d804a60d00c8e8ee00a38c86f9a0a7ebfb8ecca9d823476f88886cd99f0936bf5034bd03ea88a3a0afe31b585a51951fb028738e8896711c9d699db9b33a4678cb"
+    }
+  ],
+  "tampered": [
+    {
+      "name": "ciphertext_bitflip",
+      "datagramHex": "5454010002000000282308ebefda0d5e8c56b6d5375c942963cfc58a2a0fe39db7f9459a6bdc7a913cbe17"
+    },
+    {
+      "name": "aad_seq_changed",
+      "datagramHex": "5454010003000000282309ebefda0d5e8c56b6d5375c942963cfc58a2a0fe39db7f9459a6bdc7a913cbe17"
+    },
+    {
+      "name": "tag_bitflip",
+      "datagramHex": "5454010002000000282309ebefda0d5e8c56b6d5375c942963cfc58a2a0fe39db7f9459a6bdc7a913cbe97"
+    },
+    {
+      "name": "aad_flags_changed",
+      "datagramHex": "5454010102000000282309ebefda0d5e8c56b6d5375c942963cfc58a2a0fe39db7f9459a6bdc7a913cbe17"
+    }
+  ]
+}

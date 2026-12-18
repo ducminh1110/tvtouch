@@ -1,0 +1,18 @@
+# build outputs
+out/
+**/bin/
+**/obj/
+**/.build/
+**/.swiftpm/
+ios/build/
+ios/*.xcodeproj/
+ios/DerivedData/
+*.xcuserstate
+xcuserdata/
+TestResults/
+*.trx
+__pycache__/
+.DS_Store
+.vs/
+.idea/
+*.user

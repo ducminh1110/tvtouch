@@ -1,0 +1,87 @@
+{
+  "description": "HKDF/HMAC theo protocol.md §2.2 và §3.3.",
+  "sessions": [
+    {
+      "pairingSecretHex": "fcf9fcda05c61e9d603cb8b637f655d277d3fd07bf0ae7c300d183286fc2e60e",
+      "pairingSecretB64u": "_Pn82gXGHp1gPLi2N_ZV0nfT_Qe_CufDANGDKG_C5g4",
+      "nonceSensorHex": "3ef76e78d97b7a1d0d575b79c647bcf7",
+      "nonceSensorB64u": "PvdueNl7eh0NV1t5xke89w",
+      "nonceHostHex": "5ed86a3e0c89fa53963c56daea6cbabb",
+      "nonceHostB64u": "XthqPgyJ-lOWPFba6my6uw",
+      "hostId": "05c87460e907e28f",
+      "deviceId": "5f0c6a2e-8b1d-4c3e-9a77-0123456789ab",
+      "okmHex": "3121aa4903d99c986feaae1931534b42dc79a758cfa109f6d71c960a048f2d4e666cd9c300aa6323211606604c29c5ee8a582a82201a7a6118345b32d4d1ed15723eef47ce5fc6fa5eb7fc99d6dbb730d3a15bbef4289abb1b730ba346d4560d2ae37d63",
+      "tcpKeyHex": "3121aa4903d99c986feaae1931534b42dc79a758cfa109f6d71c960a048f2d4e",
+      "udpKeyHex": "666cd9c300aa6323211606604c29c5ee8a582a82201a7a6118345b32d4d1ed15",
+      "confirmKeyHex": "723eef47ce5fc6fa5eb7fc99d6dbb730d3a15bbef4289abb1b730ba346d4560d",
+      "udpSaltHex": "2ae37d63",
+      "transcriptSensorHex": "7476746f75636820763120636f6e6669726d533ef76e78d97b7a1d0d575b79c647bcf75ed86a3e0c89fa53963c56daea6cbabb303563383734363065393037653238660035663063366132652d386231642d346333652d396137372d303132333435363738396162",
+      "transcriptHostHex": "7476746f75636820763120636f6e6669726d483ef76e78d97b7a1d0d575b79c647bcf75ed86a3e0c89fa53963c56daea6cbabb303563383734363065393037653238660035663063366132652d386231642d346333652d396137372d303132333435363738396162",
+      "macSensorB64u": "jNkl352PAbWmJiLO5iT4_vbR5z0fXBFF1P44iOhEpGA",
+      "macHostB64u": "mZPls2oTZ7UwHmqxrxdHvzRwWWUOfYDB6KfoFJothc8"
+    },
+    {
+      "pairingSecretHex": "506a37f16044419c964fe20e0f94c5fafdddcdb3cd4c62cd49dc87ce5d0b5012",
+      "pairingSecretB64u": "UGo38WBEQZyWT-IOD5TF-v3dzbPNTGLNSdyHzl0LUBI",
+      "nonceSensorHex": "67ace513615b5ef200e5f2a405868ee2",
+      "nonceSensorB64u": "Z6zlE2FbXvIA5fKkBYaO4g",
+      "nonceHostHex": "f38281d136062155fee644b67f863911",
+      "nonceHostB64u": "84KB0TYGIVX-5kS2f4Y5EQ",
+      "hostId": "a770f24f4bf5b084",
+      "deviceId": "00000000-0000-4000-8000-000000000000",
+      "okmHex": "7dddd363f8ca910a7c8c6bd37d2a42f56f484fd3f7a10c603ebf45cd1c260f335eaf0e8ed0325e9b17f1df1660b55d48626ae8f9843c93d29e78cb591e5754aa6fd0820e7c41abd31f640169f91334cbf2870724aecf154c0c81fd8ae1a285c3a6ec4bd5",
+      "tcpKeyHex": "7dddd363f8ca910a7c8c6bd37d2a42f56f484fd3f7a10c603ebf45cd1c260f33",
+      "udpKeyHex": "5eaf0e8ed0325e9b17f1df1660b55d48626ae8f9843c93d29e78cb591e5754aa",
+      "confirmKeyHex": "6fd0820e7c41abd31f640169f91334cbf2870724aecf154c0c81fd8ae1a285c3",
+      "udpSaltHex": "a6ec4bd5",
+      "transcriptSensorHex": "7476746f75636820763120636f6e6669726d5367ace513615b5ef200e5f2a405868ee2f38281d136062155fee644b67f863911613737306632346634626635623038340030303030303030302d303030302d343030302d383030302d303030303030303030303030",
+      "transcriptHostHex": "7476746f75636820763120636f6e6669726d4867ace513615b5ef200e5f2a405868ee2f38281d136062155fee644b67f863911613737306632346634626635623038340030303030303030302d303030302d343030302d383030302d303030303030303030303030",
+      "macSensorB64u": "yxLzg34Q_0KrW8XgCcCUq57hiHzJncSpcGY2_LWZIPA",
+      "macHostB64u": "WaxMEnJNGZLbWOUKn_X17cx5FCcn8BY-o1SxVra8ILI"
+    },
+    {
+      "pairingSecretHex": "bfdda61a7cff73c19b939b2b6c142b493cf94073f1c9813dfce2e97bdc556b4e",
+      "pairingSecretB64u": "v92mGnz_c8Gbk5srbBQrSTz5QHPxyYE9_OLpe9xVa04",
+      "nonceSensorHex": "6afa8a969586423877fafbcc907c624e",
+      "nonceSensorB64u": "avqKlpWGQjh3-vvMkHxiTg",
+      "nonceHostHex": "cb7066879c27691fb7264018a424702b",
+      "nonceHostB64u": "y3Bmh5wnaR-3JkAYpCRwKw",
+      "hostId": "81d2db35b610bb52",
+      "deviceId": "a1b2c3d4-e5f6-4789-8abc-def012345678",
+      "okmHex": "c74120e5c3c32f0652940ebb38f8bfccabdf9d3b61bc2eec93b03a96746c177ebd5e87f0d9d77775dff41079a04da946d5aa9a11af94f98fc5dbc3a0b3f23b2ed8304cec6a9582b89e0f531662e3211ad306cc2bf56c6a22d39ea2e0e31da04367730f52",
+      "tcpKeyHex": "c74120e5c3c32f0652940ebb38f8bfccabdf9d3b61bc2eec93b03a96746c177e",
+      "udpKeyHex": "bd5e87f0d9d77775dff41079a04da946d5aa9a11af94f98fc5dbc3a0b3f23b2e",
+      "confirmKeyHex": "d8304cec6a9582b89e0f531662e3211ad306cc2bf56c6a22d39ea2e0e31da043",
+      "udpSaltHex": "67730f52",
+      "transcriptSensorHex": "7476746f75636820763120636f6e6669726d536afa8a969586423877fafbcc907c624ecb7066879c27691fb7264018a424702b383164326462333562363130626235320061316232633364342d653566362d343738392d386162632d646566303132333435363738",
+      "transcriptHostHex": "7476746f75636820763120636f6e6669726d486afa8a969586423877fafbcc907c624ecb7066879c27691fb7264018a424702b383164326462333562363130626235320061316232633364342d653566362d343738392d386162632d646566303132333435363738",
+      "macSensorB64u": "MBrYd2MUOWW-zYgXuAyqWkh2QUwhp95g-qugJCnXsV0",
+      "macHostB64u": "ffqqk9CxkCvbj1KwyWHRh3sKIbKtKdEQ4VAfH6TckH4"
+    }
+  ],
+  "codePairing": [
+    {
+      "code": "000000",
+      "hostId": "0123456789abcdef",
+      "pairingSecretHex": "3899d82dda3f639a37027f13e735e00d5c8ceac0a1fa2c3b9a7b4d1836f71334"
+    },
+    {
+      "code": "482913",
+      "hostId": "fedcba9876543210",
+      "pairingSecretHex": "4806845e83386ac881a2b0167a97ae31268ee0b2f1dc6d80e3489bbfea24c232"
+    },
+    {
+      "code": "999999",
+      "hostId": "a0b1c2d3e4f50617",
+      "pairingSecretHex": "21677c578ec24c7f9f0dd2f6765d38b20359277848270ddfadb89d2be7135172"
+    }
+  ],
+  "pairingUri": {
+    "uri": "tvtouch://pair?h=192.168.1.20:47800&id=05c87460e907e28f&k=_Pn82gXGHp1gPLi2N_ZV0nfT_Qe_CufDANGDKG_C5g4&n=Ph%C3%B2ng%20kh%C3%A1ch",
+    "host": "192.168.1.20",
+    "port": 47800,
+    "hostId": "05c87460e907e28f",
+    "secretHex": "fcf9fcda05c61e9d603cb8b637f655d277d3fd07bf0ae7c300d183286fc2e60e",
+    "name": "Phòng khách"
+  }
+}

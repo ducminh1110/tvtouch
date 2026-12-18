@@ -1,0 +1,297 @@
+{
+  "description": "Gói UDP bản rõ (trước mã hoá). Bố cục: protocol.md §5.",
+  "valid": [
+    {
+      "name": "heartbeat_empty",
+      "hex": "545401040100000040420f000000000000",
+      "decoded": {
+        "flags": 4,
+        "paused": false,
+        "calibrating": false,
+        "heartbeat": true,
+        "seq": 1,
+        "captureTimeUs": 1000000,
+        "points": []
+      }
+    },
+    {
+      "name": "single_down",
+      "hex": "54540100020000005b830f000000000001000100800040c8ff7800",
+      "decoded": {
+        "flags": 0,
+        "paused": false,
+        "calibrating": false,
+        "heartbeat": false,
+        "seq": 2,
+        "captureTimeUs": 1016667,
+        "points": [
+          {
+            "id": 0,
+            "state": 1,
+            "x": 32768,
+            "y": 16384,
+            "confidence": 200,
+            "hoverMm": 255,
+            "sizeMm10": 120,
+            "stateName": "down"
+          }
+        ]
+      }
+    },
+    {
+      "name": "two_points_move",
+      "hex": "545401000300000075c40f000000000002000284807440fa005f000101e80300fab4038c00",
+      "decoded": {
+        "flags": 0,
+        "paused": false,
+        "calibrating": false,
+        "heartbeat": false,
+        "seq": 3,
+        "captureTimeUs": 1033333,
+        "points": [
+          {
+            "id": 0,
+            "state": 2,
+            "x": 32900,
+            "y": 16500,
+            "confidence": 250,
+            "hoverMm": 0,
+            "sizeMm10": 95,
+            "stateName": "move"
+          },
+          {
+            "id": 1,
+            "state": 1,
+            "x": 1000,
+            "y": 64000,
+            "confidence": 180,
+            "hoverMm": 3,
+            "sizeMm10": 140,
+            "stateName": "down"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hover_and_up",
+      "hex": "545401000400000090051000000000000202000000ffff5a190000000384807440c8ff7800",
+      "decoded": {
+        "flags": 0,
+        "paused": false,
+        "calibrating": false,
+        "heartbeat": false,
+        "seq": 4,
+        "captureTimeUs": 1050000,
+        "points": [
+          {
+            "id": 2,
+            "state": 0,
+            "x": 0,
+            "y": 65535,
+            "confidence": 90,
+            "hoverMm": 25,
+            "sizeMm10": 0,
+            "stateName": "hover"
+          },
+          {
+            "id": 0,
+            "state": 3,
+            "x": 32900,
+            "y": 16500,
+            "confidence": 200,
+            "hoverMm": 255,
+            "sizeMm10": 120,
+            "stateName": "up"
+          }
+        ]
+      }
+    },
+    {
+      "name": "paused",
+      "hex": "5454010105000000ab4610000000000000",
+      "decoded": {
+        "flags": 1,
+        "paused": true,
+        "calibrating": false,
+        "heartbeat": false,
+        "seq": 5,
+        "captureTimeUs": 1066667,
+        "points": []
+      }
+    },
+    {
+      "name": "calibrating_flag",
+      "hex": "5454010606000000c58710000000000000",
+      "decoded": {
+        "flags": 6,
+        "paused": false,
+        "calibrating": true,
+        "heartbeat": true,
+        "seq": 6,
+        "captureTimeUs": 1083333,
+        "points": []
+      }
+    },
+    {
+      "name": "max_ten_points",
+      "hex": "54540100feffffffefcdab89674523010a00000000ffff000064000101991966e61914650002023233cdcc322866000303cb4c34b34b3c6700040064669b99645068000501fd7f02807d64690006029699696696786a0007032fb3d04caf8c6b000800c8cc3733c8a06c00090161e69e19e1b46d00",
+      "decoded": {
+        "flags": 0,
+        "paused": false,
+        "calibrating": false,
+        "heartbeat": false,
+        "seq": 4294967294,
+        "captureTimeUs": 81985529216486895,
+        "points": [
+          {
+            "id": 0,
+            "state": 0,
+            "x": 0,
+            "y": 65535,
+            "confidence": 0,
+            "hoverMm": 0,
+            "sizeMm10": 100,
+            "stateName": "hover"
+          },
+          {
+            "id": 1,
+            "state": 1,
+            "x": 6553,
+            "y": 58982,
+            "confidence": 25,
+            "hoverMm": 20,
+            "sizeMm10": 101,
+            "stateName": "down"
+          },
+          {
+            "id": 2,
+            "state": 2,
+            "x": 13106,
+            "y": 52429,
+            "confidence": 50,
+            "hoverMm": 40,
+            "sizeMm10": 102,
+            "stateName": "move"
+          },
+          {
+            "id": 3,
+            "state": 3,
+            "x": 19659,
+            "y": 45876,
+            "confidence": 75,
+            "hoverMm": 60,
+            "sizeMm10": 103,
+            "stateName": "up"
+          },
+          {
+            "id": 4,
+            "state": 0,
+            "x": 26212,
+            "y": 39323,
+            "confidence": 100,
+            "hoverMm": 80,
+            "sizeMm10": 104,
+            "stateName": "hover"
+          },
+          {
+            "id": 5,
+            "state": 1,
+            "x": 32765,
+            "y": 32770,
+            "confidence": 125,
+            "hoverMm": 100,
+            "sizeMm10": 105,
+            "stateName": "down"
+          },
+          {
+            "id": 6,
+            "state": 2,
+            "x": 39318,
+            "y": 26217,
+            "confidence": 150,
+            "hoverMm": 120,
+            "sizeMm10": 106,
+            "stateName": "move"
+          },
+          {
+            "id": 7,
+            "state": 3,
+            "x": 45871,
+            "y": 19664,
+            "confidence": 175,
+            "hoverMm": 140,
+            "sizeMm10": 107,
+            "stateName": "up"
+          },
+          {
+            "id": 8,
+            "state": 0,
+            "x": 52424,
+            "y": 13111,
+            "confidence": 200,
+            "hoverMm": 160,
+            "sizeMm10": 108,
+            "stateName": "hover"
+          },
+          {
+            "id": 9,
+            "state": 1,
+            "x": 58977,
+            "y": 6558,
+            "confidence": 225,
+            "hoverMm": 180,
+            "sizeMm10": 109,
+            "stateName": "down"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "too_short",
+      "hex": "54540100020000005b830f0000000000",
+      "reason": "length"
+    },
+    {
+      "name": "bad_magic",
+      "hex": "55540100020000005b830f000000000001000100800040c8ff7800",
+      "reason": "magic"
+    },
+    {
+      "name": "bad_version",
+      "hex": "54540200020000005b830f000000000001000100800040c8ff7800",
+      "reason": "version"
+    },
+    {
+      "name": "count_mismatch",
+      "hex": "54540100020000005b830f000000000002000100800040c8ff7800",
+      "reason": "count"
+    },
+    {
+      "name": "count_over_10",
+      "hex": "545401000900000001000000000000000b000101000100c8ff7800010101000100c8ff7800020101000100c8ff7800030101000100c8ff7800040101000100c8ff7800050101000100c8ff7800060101000100c8ff7800070101000100c8ff7800080101000100c8ff7800090101000100c8ff7800000101000100c8ff7800",
+      "reason": "count"
+    },
+    {
+      "name": "bad_state",
+      "hex": "54540100020000005b830f000000000001000400800040c8ff7800",
+      "reason": "state"
+    },
+    {
+      "name": "bad_id",
+      "hex": "54540100020000005b830f0000000000010a0100800040c8ff7800",
+      "reason": "id"
+    },
+    {
+      "name": "duplicate_id",
+      "hex": "545401000a000000010000000000000002030101000100c8ff7800030202000200c8ff7800",
+      "reason": "duplicate"
+    },
+    {
+      "name": "trailing_byte",
+      "hex": "54540100020000005b830f000000000001000100800040c8ff780000",
+      "reason": "length"
+    }
+  ]
+}

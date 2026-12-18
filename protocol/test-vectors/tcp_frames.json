@@ -1,0 +1,27 @@
+{
+  "description": "Khung TCP mã hoá bằng tcpKey của crypto_session.sessions[0]. protocol.md §3.1.",
+  "tcpKeyHex": "3121aa4903d99c986feaae1931534b42dc79a758cfa109f6d71c960a048f2d4e",
+  "encrypted": [
+    {
+      "json": "{\"type\":\"hello\",\"id\":1,\"ts\":123456789,\"protocol\":1,\"model\":\"iPhone14,5\",\"appVersion\":\"1.0.0 (42)\",\"deviceName\":\"iPhone của An\",\"capabilities\":{\"lidar\":false,\"maxFps\":60,\"maxTouches\":2}}",
+      "nonceHex": "6e0891513eadaf5370894de4",
+      "frameHex": "000000d76e0891513eadaf5370894de4ddf0baf0c559c6119a9948e334b4e77953937fc285533bc60198de2e2c1b82095d2e46ebeeda3119dd42741a491fd6c24cb93bb281093dd14f5dced2771bac8f670eb7dd5467c21380bed53c026724dfa5f79f7ef140671782b26661be1874d80e9d2ae366108c34037712e696b232e6e2163bd5d14fd25bcdccfb1d1bf94d45a371da1e81f5a8ae4949de1b5d773e7e5ff8240971b9438d3caafca64aa47749123c8908dbf77de13d1b5956f1d2a850002d61691f7bb9b3512995a32666c778b5296d08b81ede386d8abf"
+    },
+    {
+      "json": "{\"type\":\"ping\",\"id\":7,\"ts\":2000000,\"t1\":2000000}",
+      "nonceHex": "d307d49a19c6a8c872184a1c",
+      "frameHex": "0000004cd307d49a19c6a8c872184a1c3d15b5239d53f38c1ee4fd9ee1b7bc025e424b2830b2c7e61818c0031ab36adac4332b0acf72b259aa9fa62913adfe7c76158ef33655d323ca8864d7793bcead"
+    },
+    {
+      "json": "{\"type\":\"calib_show\",\"id\":3,\"ts\":5,\"pattern\":\"dots\",\"round\":1,\"on\":true,\"nonce\":\"a1b2c3d4\",\"points\":[{\"x\":0.1,\"y\":0.125},{\"x\":0.9,\"y\":0.875}],\"dotDiameter\":0.02,\"qrSize\":0.12}",
+      "nonceHex": "42b00ac97f1e8d503d2e48b0",
+      "frameHex": "000000cb42b00ac97f1e8d503d2e48b02f95197668219242e0d5040f20ad34325eca36749b89457a4c6bbe497ea76f7a9afdd0fedd3fe16d4aae53cfb24ef407220876bcd63d9fc2a6ecfb35b8ed546fd9a4ab42fd4f93edc1b84bf98eaf65d0beac5dc6c7bdd7bb0e45d74e49e204e59c166ce5a2bdfc5e573c35e1c4a4871eeff591bac0f3ce49b31d79e4f4a8d53765107de3178ebd3fe9777e1fc24914170ebd4b811d978c965ed002b21168c5f955380d0a95e1b48c864232064edb442cb72c4723d379b7ec69c93afc7a276b"
+    }
+  ],
+  "plaintext": [
+    {
+      "json": "{\"type\":\"session_init\",\"v\":1,\"deviceId\":\"5f0c6a2e-8b1d-4c3e-9a77-0123456789ab\",\"deviceName\":\"iPhone\",\"nonce\":\"PvdueNl7eh0NV1t5xke89w\",\"pairing\":\"known\"}",
+      "frameHex": "000000987b2274797065223a2273657373696f6e5f696e6974222c2276223a312c226465766963654964223a2235663063366132652d386231642d346333652d396137372d303132333435363738396162222c226465766963654e616d65223a226950686f6e65222c226e6f6e6365223a2250766475654e6c376568304e56317435786b65383977222c2270616972696e67223a226b6e6f776e227d"
+    }
+  ]
+}

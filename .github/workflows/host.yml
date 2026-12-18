@@ -1,0 +1,57 @@
+name: host
+on:
+  push:
+    paths: ["host/**", "protocol/**", ".github/workflows/host.yml"]
+  pull_request:
+    paths: ["host/**", "protocol/**"]
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: macos-latest
+            rid: osx-arm64
+          - os: ubuntu-latest
+            rid: linux-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - run: dotnet build TVTouch.Host.sln -c Release
+      - name: Tests (incl. protocol/test-vectors, fuzz, end-to-end)
+        run: dotnet test TVTouch.Host.sln -c Release --no-build --logger "trx;LogFileName=results.trx"
+      - name: Publish
+        shell: bash
+        run: |
+          EXTRA=""
+          if [ "${{ matrix.rid }}" = "win-x64" ]; then EXTRA="-p:PublishSingleFile=true"; fi
+          dotnet publish src/Host.App -c Release -r ${{ matrix.rid }} --self-contained $EXTRA -o ../out/host-${{ matrix.rid }}
+
+      - name: Windows installer (Inno Setup)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DSourceDir="$((Resolve-Path ..\out\host-win-x64).Path)" /O"..\out\installer" installer\windows\TVTouchHost.iss
+      - name: Linux .deb
+        if: runner.os == 'Linux'
+        run: bash installer/linux/build-deb.sh ../out/host-linux-x64 ../out/installer
+      - name: macOS .dmg (unsigned)
+        if: runner.os == 'macOS'
+        run: bash installer/macos/build-dmg.sh ../out/host-osx-arm64 ../out/installer
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tvtouch-host-${{ matrix.rid }}
+          path: |
+            out/installer/*
+            out/host-${{ matrix.rid }}/**

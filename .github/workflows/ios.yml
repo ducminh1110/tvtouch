@@ -1,0 +1,99 @@
+name: ios
+on:
+  push:
+    paths: ["ios/**", "protocol/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", "protocol/**"]
+  workflow_dispatch:
+
+jobs:
+  package-linux:
+    # Phần thuần Swift (giao thức, TouchEngine, CalibrationKit, replay) chạy được trên Linux.
+    runs-on: ubuntu-latest
+    container: swift:6.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: ios/Packages/TVTouchKit
+        run: swift test
+      - name: Replay regression (synthetic sessions)
+        working-directory: ios/Packages/TVTouchKit
+        run: |
+          swift run -c release tvtouch-replay synth --out /tmp/session
+          swift run -c release tvtouch-replay run /tmp/session | tee /tmp/metrics.json
+
+  app:
+    runs-on: macos-15
+    env:
+      TVTOUCH_BUNDLE_PREFIX: ${{ vars.TVTOUCH_BUNDLE_PREFIX || 'example' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # CFBundleVersion = số commit
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: ./scripts/xcodegen.sh
+      - name: Unit tests on simulator (incl. protocol/test-vectors)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild test -project TVTouchSensor.xcodeproj -scheme TVTouchSensor \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+            CODE_SIGNING_ALLOWED=NO | xcbeautify || \
+          xcodebuild test -project TVTouchSensor.xcodeproj -scheme TVTouchSensor \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' CODE_SIGNING_ALLOWED=NO
+      - name: Build unsigned IPA (spec 8.4)
+        working-directory: ios
+        run: ./scripts/build-unsigned-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TVTouchSensor-unsigned-ipa
+          path: ios/build/TVTouchSensor-unsigned.ipa
+
+  signed:
+    # Chỉ chạy khi repo có secret chứng chỉ (spec 8.6).
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-15
+    env:
+      HAS_CERT: ${{ secrets.BUILD_CERTIFICATE_BASE64 != '' }}
+      DEVELOPMENT_TEAM: ${{ secrets.DEVELOPMENT_TEAM }}
+      TVTOUCH_BUNDLE_PREFIX: ${{ vars.TVTOUCH_BUNDLE_PREFIX || 'example' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Skip when no signing secrets
+        if: env.HAS_CERT != 'true'
+        run: echo "Không có secret BUILD_CERTIFICATE_BASE64 → bỏ qua bản ký."
+      - name: Import certificate and profile
+        if: env.HAS_CERT == 'true'
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        # Theo hướng dẫn chính thức: https://docs.github.com/en/actions/use-cases-and-examples/deploying/installing-an-apple-certificate-on-macos-runners-for-xcode-development
+        run: |
+          CERT=$RUNNER_TEMP/cert.p12; PP=$RUNNER_TEMP/pp.mobileprovision; KC=$RUNNER_TEMP/app-signing.keychain-db
+          echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o $CERT
+          echo -n "$BUILD_PROVISION_PROFILE_BASE64" | base64 --decode -o $PP
+          security create-keychain -p "$KEYCHAIN_PASSWORD" $KC
+          security set-keychain-settings -lut 21600 $KC
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KC
+          security import $CERT -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k $KC
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" $KC
+          security list-keychain -d user -s $KC
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          cp $PP ~/Library/MobileDevice/Provisioning\ Profiles
+      - name: Archive + export Ad Hoc IPA (spec 8.3)
+        if: env.HAS_CERT == 'true'
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          ./scripts/xcodegen.sh
+          ./scripts/build-signed-ipa.sh adhoc
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_CERT == 'true'
+        with:
+          name: TVTouchSensor-adhoc-ipa
+          path: ios/build/ipa/*.ipa

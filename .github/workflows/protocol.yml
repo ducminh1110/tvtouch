@@ -1,0 +1,20 @@
+name: protocol
+on:
+  push:
+    paths: ["protocol/**", "tools/**", ".github/workflows/protocol.yml"]
+  pull_request:
+    paths: ["protocol/**", "tools/**"]
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cryptography numpy
+      - name: Test vectors are reproducible
+        run: |
+          python3 protocol/gen_test_vectors.py
+          git diff --exit-code protocol/test-vectors
+      - name: Python reference implementation passes vectors
+        run: python3 -m unittest discover -s tools/tests -v
