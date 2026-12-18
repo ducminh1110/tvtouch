@@ -19,6 +19,11 @@ settings:
 packages:
   TVTouchKit:
     path: Packages/TVTouchKit
+  # Direct RDP control without TVTouch Host (pure-Swift RDP client, MIT).
+  # Needs Swift 6.2 / Xcode 26. See DECISIONS.md "RDPKit".
+  RDPKit:
+    url: https://github.com/steelbrain/RDPKit.git
+    from: 0.10.0
 targets:
   TVTouchSensor:
     type: application
@@ -42,6 +47,9 @@ targets:
         product: HandTracking
       - package: TVTouchKit
         product: Diagnostics
+      - package: TVTouchKit
+        product: DirectControl
+      - package: RDPKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.${TVTOUCH_BUNDLE_PREFIX}.tvtouch.sensor
@@ -64,7 +72,7 @@ targets:
         UIRequiresFullScreen: true
         UIStatusBarHidden: true
         NSCameraUsageDescription: "TVTouch dùng camera để nhìn ngón tay chạm lên màn tivi. Hình ảnh chỉ xử lý trên iPhone, không gửi đi."
-        NSLocalNetworkUsageDescription: "TVTouch tìm và kết nối với TVTouch Host trên máy tính trong cùng mạng Wi-Fi."
+        NSLocalNetworkUsageDescription: "TVTouch tìm và kết nối với TVTouch Host, hoặc kết nối Remote Desktop (RDP) tới máy tính trong cùng mạng Wi-Fi."
         NSBonjourServices: [_tvtouch._tcp, _tvtouch._udp]
         UIRequiredDeviceCapabilities: [arm64, still-camera]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

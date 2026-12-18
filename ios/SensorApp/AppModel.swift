@@ -8,11 +8,12 @@ import TouchEngine
 import HandTracking
 import CaptureKit
 import Diagnostics
+import DirectControl
 
 /// App-wide state and orchestration: camera → pipeline actor → TouchSender (spec §3).
 @Observable @MainActor
 final class AppModel {
-    enum Screen { case welcome, hostPicker, alignment, calibration, running }
+    enum Screen { case welcome, hostPicker, alignment, calibration, running, directConnect, directCorners }
     struct AlertInfo { var title: String; var message: String }
 
     // Navigation / UI
@@ -51,6 +52,16 @@ final class AppModel {
     var debugTracks: [TrackDebugInfo] = []
     var reflectionFallback = false
 
+    // Direct control (RDP, no Host) — see AppModel+Direct.swift
+    var directTargets: [DirectTarget] = []
+    var directStatus: DirectRDPController.Status = .idle
+    var directTarget: DirectTarget?
+    var certificatePrompt: CertificatePrompt?
+    var isDirectMode: Bool { directTarget != nil }
+    let directStore = DirectTargetStore()
+    var rdp: DirectRDPController?
+    let emulator = EmulatorBox()
+
     // Settings
     var config: TouchConfig { didSet { configChanged() } }
     var debugOverlay = false
@@ -85,6 +96,7 @@ final class AppModel {
         let logDir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("logs")
         logger = JSONLogger(directory: logDir)
         pairedHosts = pairing.allHosts()
+        directTargets = directStore.all()
         camera.screenQuadDetector = { [qr] img in
             let codes = try await qr.detectQRCodes(in: img)
             guard let r = CalibrationQRCorners.correspondences(from: codes, nonce: nil) else { return nil }
@@ -197,6 +209,8 @@ final class AppModel {
         await sender?.stop()
         await channel?.close()
         sender = nil; channel = nil; session = nil
+        if let r = rdp { r.send(emulator.releaseAll()); r.disconnect() }
+        rdp = nil; directTarget = nil; directStatus = .idle
     }
 
     private func handle(_ e: ControlEvent) async {
@@ -228,7 +242,7 @@ final class AppModel {
 
     // MARK: Frames
 
-    private func startFrameLoop() {
+    func startFrameLoop() {
         frameTask?.cancel()
         let stream = camera.frames()
         frameTask = Task { [weak self] in
@@ -238,7 +252,11 @@ final class AppModel {
                 let running = await MainActor.run { self.screen == .running && !self.isPaused }
                 if running {
                     let (out, ms) = await self.pipeline.process(frame, depth: nil)
-                    await self.sender?.send(points: out.points, captureTimeUs: frame.timestampUs)
+                    if let rdp = await MainActor.run(body: { self.rdp }) {
+                        rdp.send(self.emulator.process(out.points, timeUs: frame.timestampUs))
+                    } else {
+                        await self.sender?.send(points: out.points, captureTimeUs: frame.timestampUs)
+                    }
                     await MainActor.run { self.frameProcessed(out, ms: ms, t: Double(frame.timestampUs) / 1e6) }
                 } else if frame.timestampUs - lastPreview > 250_000 {
                     lastPreview = frame.timestampUs
@@ -333,7 +351,7 @@ final class AppModel {
         }
     }
 
-    private func install(profile p: CalibrationProfile) async {
+    func install(profile p: CalibrationProfile) async {
         profile = p
         await pipeline.setProfile(p, config: config)
         drift = DriftMonitor(config: config, referenceCoverage: p.screenQuad.area / Double(p.cameraWidth * p.cameraHeight),
@@ -359,12 +377,14 @@ final class AppModel {
         UIApplication.shared.isIdleTimerDisabled = false
         if let b = savedBrightness { UIScreen.main.brightness = b; savedBrightness = nil }
         driftTask?.cancel()
-        screen = .alignment
+        rdp?.send(emulator.releaseAll())
+        screen = isDirectMode ? .directCorners : .alignment
     }
 
     func togglePause() {
         isPaused.toggle()
         let paused = isPaused
+        if paused { rdp?.send(emulator.releaseAll()) }
         Task {
             await sender?.setPaused(paused)
             if paused { await pipeline.reset() }
@@ -398,6 +418,11 @@ final class AppModel {
     }
 
     private func act(on action: DriftAction) async {
+        // Direct mode has no Host to show calibration patterns: ask for the corners again.
+        if isDirectMode, [.quickRecalibrate, .fullCalibrate, .reframeAndFullCalibrate].contains(action) {
+            directNeedsCorners()
+            return
+        }
         switch action {
         case .none, .accept: break
         case .remeterExposure:
@@ -418,6 +443,7 @@ final class AppModel {
 
     func scenePhaseChanged(_ phase: ScenePhase) {
         if phase == .background {
+            rdp?.send(emulator.releaseAll())
             Task { await sender?.setPaused(true); await pipeline.reset(); await channel?.sendState(.paused) }
             isPaused = true
         }

@@ -39,3 +39,11 @@ Ghi lại các chỗ spec thiếu/mâu thuẫn và lựa chọn đã chốt (quy
 ## Chi tiết theo phần
 - Host (.NET): xem `host/DECISIONS-host.md`. Lỗ hổng spec đã chốt: `pairing` lạ → `error{no_pairing_offer}`; Host yêu cầu hiệu chuẩn lại bằng `display_changed{needsRecalibration:true}`.
 - Sensor (iOS): xem `ios/DECISIONS-ios.md` (I1–I14). `detectMode` = `auto|touch|dwell` (ghi vào protocol.md §6).
+
+## D1 — Điều khiển trực tiếp qua RDP, không cần Host (yêu cầu bổ sung)
+- Người dùng yêu cầu: nhập IP, username, password trên iPhone rồi điều khiển máy tính qua RDP, không cài TVTouch Host.
+- Thư viện: **RDPKit** (github.com/steelbrain/RDPKit, MIT, thư viện của app RDPeek), RDP client thuần Swift; kéo theo swift-nio và swift-nio-ssl. Lý do: người dùng chỉ định; trái quy tắc "iOS không thư viện ngoài" nên chỉ app target phụ thuộc, TVTouchKit vẫn không phụ thuộc. Cần Swift 6.2 / Xcode 26 (CI đã chọn Xcode 26).
+- RDPKit không có kênh cảm ứng (RDPEI) → module `DirectControl.PointerEmulator` đổi điểm chạm sang chuột: chạm = trái, kéo = kéo, giữ 600 ms = phải, 2 ngón = cuộn, chụm 15 % = Ctrl+cuộn, 2 ngón chạm = phải.
+- Không có lớp phủ trên tivi → hiệu chuẩn bằng 4 góc người dùng kéo (gợi ý bằng VNDetectRectanglesRequest), homography DLT 4 điểm; phát hiện xê dịch thì yêu cầu chỉnh lại góc.
+- Không nhận ảnh màn hình từ server (`onGraphicsFrame = nil`); mật khẩu chỉ trong Keychain; chứng chỉ máy chủ: hỏi người dùng lần đầu rồi ghim SHA-256 (TOFU).
+- Giới hạn: Windows Home/Pro khoá màn hình chính khi có phiên RDP, tivi sẽ hiện màn khoá. Hợp với GNOME Remote Desktop / KDE KRdp (chia sẻ phiên đang hiện) hoặc Windows Server có shadow. Ghi rõ trên giao diện.

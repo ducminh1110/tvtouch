@@ -3,7 +3,7 @@
 Ứng dụng iPhone biến tivi thành màn hình cảm ứng: camera nhìn ngón tay trên màn, suy luận chạm ngay trên máy, gửi sự kiện chạm (UDP mã hoá) tới TVTouch Host. Xem `docs/SPEC.md`, `docs/AUTOFRAME.md`, `protocol/protocol.md`.
 
 ## Yêu cầu
-- macOS + Xcode 16 trở lên (Swift 6), [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+- macOS + Xcode 26 trở lên (Swift 6.2, cần cho RDPKit), [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 - iPhone iOS 17+, có camera góc siêu rộng (khuyến nghị iPhone 11 trở lên). LiDAR là tuỳ chọn.
 - Máy tính chạy TVTouch Host cùng mạng Wi-Fi.
 
@@ -54,6 +54,12 @@ UDID các iPhone phải có trong hồ sơ Ad Hoc. TestFlight: Xcode Organizer �
 4. **Hiệu chuẩn**: tivi hiện mã QR, lưới điểm, rồi 5 dấu thập — chạm nhẹ vào từng dấu. Sai số chiếu lại phải ≤ 2 px.
 5. **Bắt đầu**: chạm nhẹ lên màn tivi. Màn hình tối giản hiện FPS, độ trễ, nhiệt độ, nút tạm dừng lớn.
 6. Nếu iPhone bị xê dịch, app tự hiệu chuẩn nhanh lại (tắt được trong Cài đặt).
+
+## Điều khiển trực tiếp qua RDP (không cần Host)
+Màn chào → **Điều khiển trực tiếp qua RDP** → nhập IP, cổng (3389), tên đăng nhập (`user` hoặc `DOMAIN\user`), mật khẩu, độ phân giải và cỡ tivi → **Kết nối**. Lần đầu app hỏi chấp nhận dấu vân tay SHA-256 chứng chỉ máy tính, sau đó tự kiểm tra lại. Tiếp theo kéo 4 chấm TL/TR/BR/BL tới 4 góc tivi trên xem trước camera (hoặc **Tự dò khung tivi**) → **Xong, bắt đầu**.
+- Thao tác như chuột: chạm = bấm trái, kéo = kéo, giữ yên 600 ms = chuột phải, hai ngón kéo = cuộn, hai ngón chụm/mở = Ctrl+cuộn (zoom), hai ngón chạm = chuột phải.
+- Dùng [RDPKit](https://github.com/steelbrain/RDPKit) (RDP thuần Swift). Mật khẩu lưu trong Keychain. App không nhận ảnh màn hình từ máy tính.
+- **Giới hạn quan trọng:** Windows Home/Pro khoá màn hình chính khi có phiên RDP, nên tivi sẽ chỉ hiện màn khoá. Chế độ này hợp với máy chia sẻ đúng phiên đang hiện trên tivi: Linux GNOME Remote Desktop (chế độ chia sẻ màn hình), KDE KRdp, hoặc Windows Server có shadow. Không có đa điểm thật, cử chỉ tuỳ biến hay lớp phủ hiệu chuẩn; muốn đủ tính năng hãy dùng TVTouch Host.
 
 ## Giới hạn
 - Phát hiện chạm thật dựa vào phản chiếu trên màn bóng; màn mờ chống chói tự chuyển sang "giữ yên để bấm" (hoặc gắn laser vạch Class 1/2 chiếu song song sát màn).

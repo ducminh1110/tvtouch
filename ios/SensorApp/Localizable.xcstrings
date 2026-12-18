@@ -1713,6 +1713,470 @@
           }
         }
       }
+    },
+    "welcome.direct": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều khiển trực tiếp qua RDP (không cần Host)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct control via RDP (no Host)"
+          }
+        }
+      }
+    },
+    "direct.title": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều khiển trực tiếp (RDP)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct control (RDP)"
+          }
+        }
+      }
+    },
+    "direct.intro": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone kết nối thẳng tới máy tính bằng Remote Desktop và điều khiển như chuột: chạm = bấm, kéo = kéo, giữ yên = chuột phải, hai ngón = cuộn/zoom. Không cần cài TVTouch Host."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone connects straight to the computer over Remote Desktop and drives it like a mouse: tap = click, drag = drag, hold = right click, two fingers = scroll/zoom. No TVTouch Host needed."
+          }
+        }
+      }
+    },
+    "direct.warning.console": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows Home/Pro: khi có phiên RDP, màn hình chính (tivi) bị khoá. Chế độ này hợp nhất với máy chia sẻ đúng phiên đang hiện trên tivi (GNOME Remote Desktop, KDE KRdp, Windows Server có shadow). Không có cảm ứng đa điểm thật, cử chỉ tuỳ biến hay lớp phủ hiệu chuẩn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows Home/Pro locks the local console (the TV) while an RDP session is open. Works best with servers that share the session shown on the TV (GNOME Remote Desktop, KDE KRdp, Windows Server shadowing). No true multi-touch, custom gestures or calibration overlay."
+          }
+        }
+      }
+    },
+    "direct.saved": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy đã lưu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved computers"
+          }
+        }
+      }
+    },
+    "direct.new": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy mới"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New computer"
+          }
+        }
+      }
+    },
+    "direct.name": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên (tuỳ chọn)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name (optional)"
+          }
+        }
+      }
+    },
+    "direct.host": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP hoặc tên máy"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP or host name"
+          }
+        }
+      }
+    },
+    "direct.port": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cổng (mặc định 3389)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port (default 3389)"
+          }
+        }
+      }
+    },
+    "direct.user": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên đăng nhập (hoặc DOMAIN\\user)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Username (or DOMAIN\\user)"
+          }
+        }
+      }
+    },
+    "direct.password": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mật khẩu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
+          }
+        }
+      }
+    },
+    "direct.resolution": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Độ phân giải màn tivi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV resolution"
+          }
+        }
+      }
+    },
+    "direct.inch": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cỡ tivi (inch)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TV size (inch)"
+          }
+        }
+      }
+    },
+    "direct.connect": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        }
+      }
+    },
+    "direct.back": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quay lại"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "direct.disconnect": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngắt kết nối"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        }
+      }
+    },
+    "direct.error.host": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Địa chỉ máy không hợp lệ."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid host address."
+          }
+        }
+      }
+    },
+    "direct.error.port": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cổng phải từ 1 đến 65535."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port must be 1–65535."
+          }
+        }
+      }
+    },
+    "direct.error.user": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập tên đăng nhập."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a username."
+          }
+        }
+      }
+    },
+    "direct.error.password": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập mật khẩu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a password."
+          }
+        }
+      }
+    },
+    "direct.error.corners": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 góc chưa tạo thành hình tứ giác hợp lệ. Kéo các chấm TL, TR, BR, BL tới đúng 4 góc màn tivi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 4 corners do not form a valid quadrilateral. Drag TL, TR, BR, BL onto the TV's corners."
+          }
+        }
+      }
+    },
+    "direct.corners.help": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kéo 4 chấm tới đúng 4 góc phần hình trên tivi (TL trên-trái, TR trên-phải, BR dưới-phải, BL dưới-trái), hoặc bấm Tự dò."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag the 4 dots onto the 4 corners of the TV picture (TL top-left, TR top-right, BR bottom-right, BL bottom-left), or tap Detect."
+          }
+        }
+      }
+    },
+    "direct.corners.detect": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự dò khung tivi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detect TV outline"
+          }
+        }
+      }
+    },
+    "direct.corners.done": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xong, bắt đầu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done, start"
+          }
+        }
+      }
+    },
+    "direct.drift.message": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone bị xê dịch. Chỉnh lại 4 góc rồi bấm Xong."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iPhone moved. Adjust the 4 corners and tap Done."
+          }
+        }
+      }
+    },
+    "direct.cert.title": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chứng chỉ máy tính"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer certificate"
+          }
+        }
+      }
+    },
+    "direct.cert.message %@ %@ %@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy %1$@ trình chứng chỉ có SHA-256:\n%2$@\nHệ thống tin cậy: %3$@\nChỉ chấp nhận nếu đúng máy của bạn. Lần sau sẽ tự kiểm tra lại dấu vân tay này."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ presented a certificate with SHA-256:\n%2$@\nSystem-trusted: %3$@\nAccept only if this is your computer. The fingerprint is checked on later connections."
+          }
+        }
+      }
+    },
+    "direct.cert.accept": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chấp nhận"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept"
+          }
+        }
+      }
+    },
+    "direct.cert.reject": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Từ chối"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reject"
+          }
+        }
+      }
     }
   }
 }

@@ -28,6 +28,8 @@ struct RootView: View {
                 case .alignment: AlignmentView()
                 case .calibration: CalibrationView()
                 case .running: RunningView()
+                case .directConnect: DirectConnectView()
+                case .directCorners: DirectCornersView()
                 }
             }
             .toolbar {
@@ -42,6 +44,14 @@ struct RootView: View {
             Button("common.ok") { model.alert = nil }
         } message: {
             Text(model.alert?.message ?? "")
+        }
+        .alert(Text("direct.cert.title"), isPresented: Binding(get: { model.certificatePrompt != nil }, set: { _ in })) {
+            Button("direct.cert.accept") { model.certificatePrompt?.answer(true); model.certificatePrompt = nil }
+            Button("direct.cert.reject", role: .cancel) { model.certificatePrompt?.answer(false); model.certificatePrompt = nil }
+        } message: {
+            if let c = model.certificatePrompt {
+                Text("direct.cert.message \(c.host) \(c.sha256) \(c.trustedBySystem ? "✓" : "⚠︎")")
+            }
         }
     }
 }

@@ -15,6 +15,8 @@ struct WelcomeView: View {
                 Label("welcome.step.light", systemImage: "hand.tap")
                 Button { model.screen = .hostPicker } label: { Text("welcome.continue").frame(minWidth: 200) }
                     .buttonStyle(.borderedProminent).padding(.top, 8)
+                Button { model.screen = .directConnect } label: { Label("welcome.direct", systemImage: "display").frame(minWidth: 200) }
+                    .buttonStyle(.bordered)
             }
         }
         .padding()

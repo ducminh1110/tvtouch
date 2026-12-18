@@ -29,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }   # CFBundleVersion = số commit
+      - name: Select Xcode 26 (RDPKit needs Swift 6.2)
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" && xcodebuild -version
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode project
@@ -89,6 +91,7 @@ jobs:
         if: env.HAS_CERT == 'true'
         working-directory: ios
         run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
           brew install xcodegen
           ./scripts/xcodegen.sh
           ./scripts/build-signed-ipa.sh adhoc

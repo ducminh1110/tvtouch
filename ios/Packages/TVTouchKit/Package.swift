@@ -47,6 +47,7 @@ let package = Package(
         .library(name: "DepthKit", targets: ["DepthKit"]),
         .library(name: "HandTracking", targets: ["HandTracking"]),
         .library(name: "Diagnostics", targets: ["Diagnostics"]),
+        .library(name: "DirectControl", targets: ["DirectControl"]),
         .executable(name: "tvtouch-replay", targets: ["tvtouch-replay"]),
     ],
     dependencies: packageDependencies,
@@ -63,6 +64,7 @@ let package = Package(
         .target(name: "ReplayCore",
                 dependencies: ["TVTouchProtocol", "TouchEngine", "CalibrationKit", "HandTracking", "Diagnostics"],
                 swiftSettings: swift6),
+        .target(name: "DirectControl", dependencies: ["TVTouchProtocol", "CalibrationKit"], swiftSettings: swift6),
         .executableTarget(name: "tvtouch-replay", dependencies: ["ReplayCore"], swiftSettings: swift6),
         // Shared helpers for test targets only (locates protocol/test-vectors). Not a product.
         .target(name: "TVTouchTestSupport", dependencies: ["TVTouchProtocol"], swiftSettings: swift6),
@@ -76,6 +78,7 @@ let package = Package(
         .testTarget(name: "CaptureKitTests", dependencies: ["TVTouchTestSupport", "CaptureKit", "CalibrationKit"], swiftSettings: swift6),
         .testTarget(name: "DepthKitTests", dependencies: ["TVTouchTestSupport", "DepthKit", "CalibrationKit"], swiftSettings: swift6),
         .testTarget(name: "ReplayCoreTests", dependencies: ["TVTouchTestSupport", "ReplayCore", "CalibrationKit", "TouchEngine"], swiftSettings: swift6),
+        .testTarget(name: "DirectControlTests", dependencies: ["DirectControl", "CalibrationKit", "TVTouchProtocol"], swiftSettings: swift6),
         .testTarget(name: "DiagnosticsTests", dependencies: ["TVTouchTestSupport", "Diagnostics", "TouchEngine", "TVTouchProtocol"], swiftSettings: swift6),
     ]
 )

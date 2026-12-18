@@ -71,7 +71,7 @@ th{font-weight:700}
 </div></header>
 
 <nav aria-label="Mục lục"><div class="in">
-<a href="#cai-dat">Cài đặt</a><a href="#ghep-doi">Ghép đôi</a><a href="#dat-iphone">Đặt iPhone</a><a href="#hieu-chuan">Hiệu chuẩn</a><a href="#su-dung">Sử dụng</a><a href="#cu-chi">Cử chỉ</a><a href="#host">Trang Host</a><a href="#cai-dat-app">Cài đặt app</a><a href="#su-co">Sự cố</a><a href="#thu-nghiem">Thử không cần iPhone</a>
+<a href="#cai-dat">Cài đặt</a><a href="#ghep-doi">Ghép đôi</a><a href="#dat-iphone">Đặt iPhone</a><a href="#hieu-chuan">Hiệu chuẩn</a><a href="#su-dung">Sử dụng</a><a href="#cu-chi">Cử chỉ</a><a href="#host">Trang Host</a><a href="#cai-dat-app">Cài đặt app</a><a href="#su-co">Sự cố</a><a href="#rdp">Điều khiển qua RDP</a><a href="#thu-nghiem">Thử không cần iPhone</a>
 </div></nav>
 
 <main>
@@ -268,6 +268,26 @@ python3 tools/sensor-sim/sensor_sim.py run tap:0.5,0.5 drag:0.2,0.5,0.8,0.5,800 
 python3 tools/sensor-sim/sensor_sim.py calib-demo
 python3 tools/packet-fuzzer/fuzz_udp.py --host 192.168.1.20 --count 20000</code></pre></div>
 <p class="note">Đã chạy trong lúc phát triển: Host thật nhận ghép QR, chạm, kéo, vuốt 3 ngón, tự nhả khi iPhone giả lập ngừng gửi, và vẫn sống sau 20.000 gói UDP hỏng.</p>
+</section>
+<section id="rdp">
+<h2>11. Điều khiển trực tiếp qua RDP (không cài Host)</h2>
+<p>Khi không muốn cài TVTouch Host, iPhone có thể tự kết nối Remote Desktop tới máy tính và điều khiển như chuột.</p>
+<ol>
+<li>Màn chào trên iPhone → <b>Điều khiển trực tiếp qua RDP (không cần Host)</b>.</li>
+<li>Nhập IP, cổng (mặc định 3389), tên đăng nhập (<code>user</code> hoặc <code>DOMAIN\user</code>), mật khẩu, độ phân giải và cỡ tivi → <b>Kết nối</b>. Máy đã lưu hiện ở đầu danh sách, mật khẩu cất trong Keychain.</li>
+<li>Lần đầu, app hiện dấu vân tay SHA-256 chứng chỉ của máy tính. Chỉ chấp nhận khi đúng máy của bạn; lần sau app tự đối chiếu.</li>
+<li>Kéo 4 chấm TL, TR, BR, BL tới 4 góc phần hình trên tivi (hoặc <b>Tự dò khung tivi</b>, <b>Tự căn khung</b>) → <b>Xong, bắt đầu</b>.</li>
+</ol>
+<table><thead><tr><th>Thao tác trên tivi</th><th>Gửi sang máy tính</th></tr></thead><tbody>
+<tr><td>Chạm</td><td>Bấm chuột trái</td></tr>
+<tr><td>Chạm rồi kéo</td><td>Kéo chuột trái</td></tr>
+<tr><td>Giữ yên 600 ms</td><td>Chuột phải</td></tr>
+<tr><td>Hai ngón kéo</td><td>Cuộn (dọc và ngang)</td></tr>
+<tr><td>Hai ngón chụm/mở</td><td>Ctrl + cuộn (thu/phóng)</td></tr>
+<tr><td>Hai ngón chạm</td><td>Chuột phải</td></tr>
+<tr><td>Ngón lơ lửng</td><td>Di con trỏ</td></tr>
+</tbody></table>
+<p class="note"><b>Lưu ý:</b> Windows Home/Pro khoá màn hình chính khi có phiên RDP, nên tivi sẽ chỉ hiện màn khoá. Chế độ này hợp nhất với máy chia sẻ đúng phiên đang hiện trên tivi: Linux GNOME Remote Desktop (chia sẻ màn hình), KDE KRdp, hoặc Windows Server có shadow. Không có đa điểm thật, cử chỉ tuỳ biến hay lớp phủ hiệu chuẩn; muốn đủ tính năng hãy dùng TVTouch Host. App không nhận ảnh màn hình từ máy tính.</p>
 </section>
 </main>
 
