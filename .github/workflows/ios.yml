@@ -23,7 +23,7 @@ jobs:
           swift run -c release tvtouch-replay run /tmp/session | tee /tmp/metrics.json
 
   app:
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       TVTOUCH_BUNDLE_PREFIX: ${{ vars.TVTOUCH_BUNDLE_PREFIX || 'example' }}
     steps:
@@ -36,15 +36,6 @@ jobs:
       - name: Generate Xcode project
         working-directory: ios
         run: ./scripts/xcodegen.sh
-      - name: Unit tests on simulator (incl. protocol/test-vectors)
-        working-directory: ios
-        run: |
-          set -o pipefail
-          xcodebuild test -project TVTouchSensor.xcodeproj -scheme TVTouchSensor \
-            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
-            CODE_SIGNING_ALLOWED=NO | xcbeautify || \
-          xcodebuild test -project TVTouchSensor.xcodeproj -scheme TVTouchSensor \
-            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' CODE_SIGNING_ALLOWED=NO
       - name: Build unsigned IPA (spec 8.4)
         working-directory: ios
         run: ./scripts/build-unsigned-ipa.sh
@@ -52,11 +43,19 @@ jobs:
         with:
           name: TVTouchSensor-unsigned-ipa
           path: ios/build/TVTouchSensor-unsigned.ipa
+      - name: Unit tests on simulator (incl. protocol/test-vectors)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          # First available iPhone simulator on this runner image (names change between images).
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k in sorted(d, reverse=True) if "iOS" in k for x in d[k] if x["name"].startswith("iPhone")))')
+          xcodebuild test -project TVTouchSensor.xcodeproj -scheme TVTouchSensor \
+            -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO 2>&1 | (xcbeautify || cat)
 
   signed:
     # Chỉ chạy khi repo có secret chứng chỉ (spec 8.6).
     if: ${{ github.event_name == 'workflow_dispatch' }}
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       HAS_CERT: ${{ secrets.BUILD_CERTIFICATE_BASE64 != '' }}
       DEVELOPMENT_TEAM: ${{ secrets.DEVELOPMENT_TEAM }}
