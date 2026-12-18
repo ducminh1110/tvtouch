@@ -17,6 +17,10 @@ struct WelcomeView: View {
                     .buttonStyle(.borderedProminent).padding(.top, 8)
                 Button { model.screen = .directConnect } label: { Label("welcome.direct", systemImage: "display").frame(minWidth: 200) }
                     .buttonStyle(.bordered)
+                HStack(spacing: 8) {
+                    AirPlayButton().frame(width: 36, height: 36)
+                    Text(model.tvActive ? "welcome.airplay.active" : "welcome.airplay").font(.caption)
+                }
             }
         }
         .padding()

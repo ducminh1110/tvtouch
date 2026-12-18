@@ -61,6 +61,14 @@ Màn chào → **Điều khiển trực tiếp qua RDP** → nhập IP, cổng (
 - Dùng [RDPKit](https://github.com/steelbrain/RDPKit) (RDP thuần Swift). Mật khẩu lưu trong Keychain. App không nhận ảnh màn hình từ máy tính.
 - **Giới hạn quan trọng:** Windows Home/Pro khoá màn hình chính khi có phiên RDP, nên tivi sẽ chỉ hiện màn khoá. Chế độ này hợp với máy chia sẻ đúng phiên đang hiện trên tivi: Linux GNOME Remote Desktop (chế độ chia sẻ màn hình), KDE KRdp, hoặc Windows Server có shadow. Không có đa điểm thật, cử chỉ tuỳ biến hay lớp phủ hiệu chuẩn; muốn đủ tính năng hãy dùng TVTouch Host.
 
+## Tivi qua AirPlay (không cần máy tính nối HDMI)
+1. Màn chào → biểu tượng AirPlay (hoặc Trung tâm điều khiển → Phản chiếu màn hình) → chọn tivi/Apple TV. Tivi hiện giao diện riêng của TVTouch, không phải bản phản chiếu điện thoại.
+2. Đặt iPhone dưới mép tivi như thường lệ. App tự căn khung và tự hiệu chuẩn bằng mẫu vẽ lên tivi (khoảng 10 giây); hồ sơ được lưu theo độ phân giải tivi.
+3. Trên tivi: chọn máy tính đã lưu hoặc **Thêm máy tính** và gõ IP / tài khoản / mật khẩu bằng bàn phím ảo trên tivi. Máy tính được yêu cầu desktop đúng độ phân giải tivi.
+4. Dùng như màn cảm ứng thật: chạm, kéo, vuốt, chụm, xoay (MS-RDPEI). **Nút nổi** (kéo đi đâu cũng được) mở menu: Cài đặt (chế độ chạm, độ nhạy, cảm ứng thật, vòng tròn, con trỏ lơ lửng, chế độ nhanh), Đổi máy tính, Bàn phím (gõ vào máy tính), Hiệu chuẩn lại, Tạm dừng, Ngắt kết nối.
+- Cần máy tính có RDP server (Windows Pro/Enterprise/Server, Linux xrdp / GNOME Remote Desktop, macOS qua phần mềm RDP server bên thứ ba). Không cần cài TVTouch Host.
+- Cảm ứng đa điểm thật cần máy chủ hỗ trợ MS-RDPEI (Windows 8 / Server 2012 trở lên); không có thì tự dùng chuột.
+
 ## Giới hạn
 - Phát hiện chạm thật dựa vào phản chiếu trên màn bóng; màn mờ chống chói tự chuyển sang "giữ yên để bấm" (hoặc gắn laser vạch Class 1/2 chiếu song song sát màn).
 - Hai ngón thẳng hàng theo hướng camera có thể che nhau. Vision có thể bỏ sót tay ở góc nhìn rất xiên.

@@ -49,6 +49,8 @@ targets:
         product: Diagnostics
       - package: TVTouchKit
         product: DirectControl
+      - package: TVTouchKit
+        product: TVInterface
       - package: RDPKit
     settings:
       base:

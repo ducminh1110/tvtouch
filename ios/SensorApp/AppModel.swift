@@ -9,6 +9,7 @@ import HandTracking
 import CaptureKit
 import Diagnostics
 import DirectControl
+import TVInterface
 
 /// App-wide state and orchestration: camera → pipeline actor → TouchSender (spec §3).
 @Observable @MainActor
@@ -62,6 +63,11 @@ final class AppModel {
     var rdp: DirectRDPController?
     let emulator = EmulatorBox()
 
+    // AirPlay / external TV — see AppModel+TV.swift
+    var tvActive = false
+    var tvRouter = TVInputRouter(aspect: 16.0 / 9)
+    let tv = TVDisplayModel.shared
+
     // Settings
     var config: TouchConfig { didSet { configChanged() } }
     var debugOverlay = false
@@ -74,17 +80,17 @@ final class AppModel {
     let logger: JSONLogger
     private let browser = BonjourBrowser()
     private let qr = VisionQRReader()
-    private let pipeline: PipelineActor
+    let pipeline: PipelineActor
     private var channel: ControlChannel?
     private var sender: TouchSender?
     private var session: SessionInfo?
-    private var profile: CalibrationProfile?
+    private(set) var profile: CalibrationProfile?
     private var drift: DriftMonitor?
     private var perf = PerformanceMonitor()
     private var frameTask: Task<Void, Never>?
     private var eventTask: Task<Void, Never>?
     private var driftTask: Task<Void, Never>?
-    private var savedBrightness: CGFloat?
+    var savedBrightness: CGFloat?
     private var lastFrameGray: (GrayImage, UInt64)?
     private let clock = SystemMonotonicClock()
 
@@ -103,6 +109,7 @@ final class AppModel {
             return CalibrationQRCorners.screenQuad(r.homography, widthPx: Double(r.displayWidthPx), heightPx: Double(r.displayHeightPx))
         }
         observeSystem()
+        AppModel.current = self
     }
 
     // MARK: Discovery / connection
@@ -249,10 +256,13 @@ final class AppModel {
             var lastPreview: UInt64 = 0
             for await frame in stream {
                 guard let self else { return }
-                let running = await MainActor.run { self.screen == .running && !self.isPaused }
+                // On a TV the interface stays touchable while paused (pause only stops input to the PC).
+                let running = await MainActor.run { self.screen == .running && (!self.isPaused || self.tvActive) }
                 if running {
                     let (out, ms) = await self.pipeline.process(frame, depth: nil)
-                    if let rdp = await MainActor.run(body: { self.rdp }) {
+                    if await MainActor.run(body: { self.tvActive }) {
+                        await MainActor.run { self.handleTVFrame(out.points, timeUs: frame.timestampUs) }
+                    } else if let rdp = await MainActor.run(body: { self.rdp }) {
                         rdp.send(self.emulator.process(out.points, timeUs: frame.timestampUs))
                     } else {
                         await self.sender?.send(points: out.points, captureTimeUs: frame.timestampUs)
@@ -288,6 +298,7 @@ final class AppModel {
     // MARK: Auto-framing & calibration
 
     private var calibrationSession: CalibrationSession? {
+        if tvActive { return tvCalibrationSession }
         guard let channel, let session else { return nil }
         let displayId = session.helloAck.selectedDisplayId ?? displays.first?.id ?? "0"
         let ctx = CalibrationContext(hostId: session.hostId, displayId: displayId,
@@ -301,10 +312,12 @@ final class AppModel {
 
     /// "Tự căn khung": shows the QR frame on the TV and runs the auto-framing loop.
     func runAutoFrame() async {
-        guard let channel else { return }
+        let display: any CalibrationDisplay
+        if tvActive { display = TVCalibrationDisplay(settleMs: tvSettleMs) }
+        else if let channel { display = ChannelCalibrationDisplay(channel: channel) }
+        else { return }
         isFraming = true
         defer { isFraming = false }
-        let display = ChannelCalibrationDisplay(channel: channel)
         var rng = SystemRandomNumberGenerator()
         let nonce = CalibrationSession.makeNonce(using: &rng)
         do {
@@ -419,7 +432,7 @@ final class AppModel {
 
     private func act(on action: DriftAction) async {
         // Direct mode has no Host to show calibration patterns: ask for the corners again.
-        if isDirectMode, [.quickRecalibrate, .fullCalibrate, .reframeAndFullCalibrate].contains(action) {
+        if isDirectMode, !tvActive, [.quickRecalibrate, .fullCalibrate, .reframeAndFullCalibrate].contains(action) {
             directNeedsCorners()
             return
         }

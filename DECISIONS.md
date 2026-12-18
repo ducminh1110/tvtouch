@@ -47,3 +47,12 @@ Ghi lại các chỗ spec thiếu/mâu thuẫn và lựa chọn đã chốt (quy
 - Không có lớp phủ trên tivi → hiệu chuẩn bằng 4 góc người dùng kéo (gợi ý bằng VNDetectRectanglesRequest), homography DLT 4 điểm; phát hiện xê dịch thì yêu cầu chỉnh lại góc.
 - Không nhận ảnh màn hình từ server (`onGraphicsFrame = nil`); mật khẩu chỉ trong Keychain; chứng chỉ máy chủ: hỏi người dùng lần đầu rồi ghim SHA-256 (TOFU).
 - Giới hạn: Windows Home/Pro khoá màn hình chính khi có phiên RDP, tivi sẽ hiện màn khoá. Hợp với GNOME Remote Desktop / KDE KRdp (chia sẻ phiên đang hiện) hoặc Windows Server có shadow. Ghi rõ trên giao diện.
+
+## D2 — Chế độ tivi qua AirPlay, không cần máy tính nối HDMI (yêu cầu bổ sung)
+- iPhone tự làm "màn hình" cho tivi qua AirPlay (hoặc cáp): cảnh màn ngoài `UISceneSession.Role.windowExternalDisplayNonInteractive` (iOS 16+). iOS 27 trở đi chỉ nhận cảnh này sau khi đăng ký `UISceneAccessory.externalNonInteractive` (Apple: "Presenting content on a connected display"); app làm cả hai đường, phần iOS 27 chỉ biên dịch khi SDK có API (`#if compiler(>=6.3)`, giả định Xcode 27 dùng Swift ≥ 6.3, chưa kiểm chứng).
+- Tivi hiện: hình máy tính nhận qua RDP (RDPKit `RDPFrameDecodeQueue` → `AVSampleBufferDisplayLayer.sampleBufferRenderer`), kích thước desktop xin bằng đúng độ phân giải tivi; giao diện TVTouch vẽ bằng toạ độ chuẩn hoá theo chiều cao tivi nên tự co giãn; nút nổi (navi ball) mở menu: cài đặt, đổi máy, bàn phím ảo, hiệu chuẩn lại, tạm dừng, ngắt.
+- Hiệu chuẩn không cần Host: iPhone tự vẽ mẫu QR/chấm/dấu cộng lên tivi (`PatternLayout`, chép đúng hình học của Host). AirPlay có trễ không đo được nên chờ `tvSettleMs` = 450 ms sau mỗi mẫu trước khi chụp.
+- Cảm ứng thật: [MS-RDPEI] qua kênh động `Microsoft::Windows::RDS::Input` (RDPKit `customDynamicChannels`), mã hoá đối chiếu FreeRDP `channels/rdpei`. Máy chủ không mở kênh hoặc tạm ngưng chạm thì tự chuyển sang giả lập chuột (D1).
+- Định tuyến: một ngón thuộc về thứ nó chạm đầu tiên (giao diện tivi hoặc máy tính) cho tới khi nhấc lên.
+- Riêng tư: hình máy tính chỉ được giải mã khi có tivi, không lưu, không ghi log. Mật khẩu nhập trên tivi bị xoá khỏi trạng thái giao diện ngay khi bấm Kết nối.
+- Hệ quả: tivi không còn hiện màn khoá như D1, vì tivi xem phiên RDP chứ không xem màn console. Máy Windows phải là bản có RDP server (Pro/Enterprise/Server). AirPlay thêm trễ hiển thị (thường vài chục tới vài trăm ms, chưa đo) nhưng không làm chậm sự kiện chạm gửi sang máy tính.

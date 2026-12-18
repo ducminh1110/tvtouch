@@ -71,7 +71,7 @@ th{font-weight:700}
 </div></header>
 
 <nav aria-label="Mục lục"><div class="in">
-<a href="#cai-dat">Cài đặt</a><a href="#ghep-doi">Ghép đôi</a><a href="#dat-iphone">Đặt iPhone</a><a href="#hieu-chuan">Hiệu chuẩn</a><a href="#su-dung">Sử dụng</a><a href="#cu-chi">Cử chỉ</a><a href="#host">Trang Host</a><a href="#cai-dat-app">Cài đặt app</a><a href="#su-co">Sự cố</a><a href="#rdp">Điều khiển qua RDP</a><a href="#thu-nghiem">Thử không cần iPhone</a>
+<a href="#cai-dat">Cài đặt</a><a href="#ghep-doi">Ghép đôi</a><a href="#dat-iphone">Đặt iPhone</a><a href="#hieu-chuan">Hiệu chuẩn</a><a href="#su-dung">Sử dụng</a><a href="#cu-chi">Cử chỉ</a><a href="#host">Trang Host</a><a href="#cai-dat-app">Cài đặt app</a><a href="#su-co">Sự cố</a><a href="#rdp">Điều khiển qua RDP</a><a href="#airplay">Tivi qua AirPlay</a><a href="#thu-nghiem">Thử không cần iPhone</a>
 </div></nav>
 
 <main>
@@ -288,6 +288,23 @@ python3 tools/packet-fuzzer/fuzz_udp.py --host 192.168.1.20 --count 20000</code>
 <tr><td>Ngón lơ lửng</td><td>Di con trỏ</td></tr>
 </tbody></table>
 <p class="note"><b>Lưu ý:</b> Windows Home/Pro khoá màn hình chính khi có phiên RDP, nên tivi sẽ chỉ hiện màn khoá. Chế độ này hợp nhất với máy chia sẻ đúng phiên đang hiện trên tivi: Linux GNOME Remote Desktop (chia sẻ màn hình), KDE KRdp, hoặc Windows Server có shadow. Không có đa điểm thật, cử chỉ tuỳ biến hay lớp phủ hiệu chuẩn; muốn đủ tính năng hãy dùng TVTouch Host. App không nhận ảnh màn hình từ máy tính.</p>
+</section>
+<section id="airplay">
+<h2>12. Tivi qua AirPlay: không cần máy tính nối HDMI</h2>
+<p>iPhone vừa phát hình máy tính lên tivi qua AirPlay, vừa làm cảm biến chạm. Tivi hiện giao diện riêng của TVTouch, tự co giãn theo cỡ tivi, và mọi thao tác đều bấm thẳng trên tivi.</p>
+<ol>
+<li>Trên iPhone: màn chào → biểu tượng AirPlay (hoặc Trung tâm điều khiển → Phản chiếu màn hình) → chọn tivi hoặc Apple TV.</li>
+<li>Đặt iPhone dưới mép tivi. App tự căn khung và tự hiệu chuẩn bằng mẫu vẽ lên tivi, khoảng 10 giây.</li>
+<li>Chạm trên tivi để chọn máy tính, hoặc <b>Thêm máy tính</b> rồi gõ IP, tài khoản, mật khẩu bằng bàn phím trên tivi.</li>
+<li>Dùng như màn cảm ứng thật: chạm, kéo thả, vuốt, chụm, xoay. Nút nổi mở menu cài đặt, đổi máy, bàn phím, hiệu chuẩn lại.</li>
+</ol>
+<figure><img src="img/tv-ui-home.webp" alt="Tivi khi chưa kết nối: danh sách máy tính và nút nổi" loading="lazy"><figcaption>Chưa kết nối: chọn máy tính ngay trên tivi.</figcaption></figure>
+<figure><img src="img/tv-ui-form.webp" alt="Thêm máy tính bằng bàn phím trên tivi" loading="lazy"><figcaption>Thêm máy: gõ bằng bàn phím trên tivi. Mật khẩu hiện dấu chấm và không lưu trong giao diện.</figcaption></figure>
+<figure><img src="img/tv-ui-running.webp" alt="Đang điều khiển máy tính, vòng tròn tại hai ngón tay" loading="lazy"><figcaption>Đang dùng: vòng tròn xanh dưới mỗi ngón, nút nổi ở góc.</figcaption></figure>
+<figure><img src="img/tv-ui-menu.webp" alt="Menu nút nổi" loading="lazy"><figcaption>Chạm nút nổi: menu.</figcaption></figure>
+<figure><img src="img/tv-ui-settings.webp" alt="Cài đặt trên tivi" loading="lazy"><figcaption>Cài đặt chỉnh ngay trên tivi.</figcaption></figure>
+<figure><img src="img/tv-ui-keyboard.webp" alt="Bàn phím gõ vào máy tính" loading="lazy"><figcaption>Bàn phím: gõ thẳng vào máy tính.</figcaption></figure>
+<p class="note">Ảnh dựng từ đúng bố cục mà code tạo ra (module TVInterface), vẽ lại bằng HTML; chưa phải ảnh chụp từ tivi thật. Hình desktop phía sau là minh hoạ. Cần máy tính có RDP server (Windows Pro/Enterprise/Server, Linux xrdp hoặc GNOME Remote Desktop). Cảm ứng đa điểm thật cần máy chủ hỗ trợ MS-RDPEI (Windows 8 / Server 2012 trở lên); không có thì tự dùng chuột. AirPlay làm hình trên tivi chậm hơn một chút, nhưng không làm chậm sự kiện chạm gửi sang máy tính.</p>
 </section>
 </main>
 

@@ -19,6 +19,7 @@ final class EmulatorBox: @unchecked Sendable {
         lock.withLock { emulator.process(points: points, timeMs: Double(timeUs) / 1000) }
     }
     func releaseAll() -> [PointerAction] { lock.withLock { emulator.releaseAll() } }
+    func setHover(_ on: Bool) { lock.withLock { emulator.config.hoverMovesCursor = on } }
 }
 
 /// Server-certificate question shown to the user (trust on first use, pinned afterwards).
@@ -49,8 +50,15 @@ extension AppModel {
         await connectDirect(new: t, password: pw)
     }
 
-    func connectDirect(new t: DirectTarget, password: String) async {
-        await disconnect()
+    func connectDirect(new target: DirectTarget, password: String) async {
+        let keepTV = tvActive
+        if !keepTV { await disconnect() } else { rdp?.disconnect(); rdp = nil }
+        var t = target
+        if keepTV {
+            // AirPlay: ask the computer for a desktop exactly the TV's size ("scale theo size tivi").
+            t.desktopWidth = Int(tv.sizePx.width)
+            t.desktopHeight = Int(tv.sizePx.height)
+        }
         directTarget = t
         directStore.save(t, password: password)
         directTargets = directStore.all()
@@ -67,8 +75,15 @@ extension AppModel {
                 return ok
             })
         rdp = controller
-        logger.log("info", "direct_connect", ["host": .string(t.host), "port": .number(Double(t.port))])
+        logger.log("info", "direct_connect", ["host": .string(t.host), "port": .number(Double(t.port)), "tv": .bool(keepTV)])
+        if keepTV {
+            controller.onFrame = tvFrameHandler()
+            controller.showTouchVisuals = tv.ui.settings.touchVisuals
+            tv.ui.realTouchActive = false
+            syncTVState()
+        }
         controller.connect(target: t, password: password)
+        if keepTV { return }   // the TV session already runs camera, calibration and routing
         try? await camera.configure(lens: .ultraWide, quality: config.fastMode ? .fast : .standard)
         camera.start()
         startFrameLoop()
@@ -80,12 +95,19 @@ extension AppModel {
         rdp = nil
         directTarget = nil
         directStatus = .idle
-        screen = .directConnect
+        if tvActive {
+            tv.hasPicture = false
+            tv.video.clear()
+            syncTVState()
+        } else {
+            screen = .directConnect
+        }
     }
 
     func removeDirect(_ t: DirectTarget) {
         directStore.remove(t)
         directTargets = directStore.all()
+        if tvActive { syncTVState() }
     }
 
     /// Corner handles (normalized, top-left origin) → calibration profile → running.
@@ -148,6 +170,7 @@ extension AppModel {
 
     private func directStatusChanged(_ st: DirectRDPController.Status) {
         directStatus = st
+        defer { if tvActive { syncTVState() } }
         switch st {
         case .connected: connectionStatus = String(localized: "host.status.connected")
         case .connecting: connectionStatus = String(localized: "host.status.connecting")
@@ -155,7 +178,7 @@ extension AppModel {
             connectionStatus = String(localized: "host.status.failed")
             logger.log("error", "direct_failed", ["error": .string(why)])
             alert = AlertInfo(title: String(localized: "host.status.failed"), message: why)
-            if screen == .running { stopRunning() }
+            if screen == .running && !tvActive { stopRunning() }
         case .closed:
             connectionStatus = String(localized: "host.status.disconnected")
         case .idle: break

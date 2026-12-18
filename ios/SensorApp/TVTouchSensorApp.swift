@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct TVTouchSensorApp: App {
+    @UIApplicationDelegateAdaptor(TVAppDelegate.self) private var appDelegate
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
 
@@ -39,6 +40,7 @@ struct RootView: View {
                 }
             }
         }
+        .background(TVAccessoryRegistrar().frame(width: 0, height: 0))   // iOS 27 AirPlay scene
         .sheet(isPresented: $model.showSettings) { SettingsView() }
         .alert(Text(model.alert?.title ?? ""), isPresented: Binding(get: { model.alert != nil }, set: { if !$0 { model.alert = nil } })) {
             Button("common.ok") { model.alert = nil }
