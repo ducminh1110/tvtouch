@@ -1,0 +1,12 @@
+TVTouch Host uses the following third-party components:
+
+Avalonia 11 (Avalonia, Avalonia.Desktop, Avalonia.Themes.Fluent) — MIT License — https://github.com/AvaloniaUI/Avalonia
+  (bundles SkiaSharp — MIT, HarfBuzzSharp — MIT, Tmds.DBus.Protocol — MIT, MicroCom — MIT)
+QRCoder 1.6.0 — MIT License — https://github.com/codebude/QRCoder
+Serilog, Serilog.Sinks.File, Serilog.Formatting.Compact — Apache License 2.0 — https://github.com/serilog/serilog
+BouncyCastle.Cryptography 2.6 — MIT License — https://www.bouncycastle.org/csharp/
+Makaretu.Dns.Multicast 0.27 / Makaretu.Dns 2.0 — MIT License — https://github.com/richardschneider/net-mdns
+  (depends on Common.Logging — Apache 2.0, IPNetwork2 — BSD-2-Clause, Tmds.LibC — MIT)
+.NET 8 runtime — MIT License — https://github.com/dotnet/runtime
+
+Full license texts are available at the URLs above.

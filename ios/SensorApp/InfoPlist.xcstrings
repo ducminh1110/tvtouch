@@ -1,0 +1,54 @@
+{
+  "sourceLanguage": "vi",
+  "version": "1.0",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVTouch"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVTouch"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVTouch dùng camera để nhìn ngón tay chạm lên màn tivi. Hình ảnh chỉ xử lý trên iPhone, không gửi đi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVTouch uses the camera to see your finger touching the TV. Images are processed on the iPhone only and never sent."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVTouch tìm và kết nối với TVTouch Host trên máy tính trong cùng mạng Wi-Fi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVTouch finds and connects to TVTouch Host on a computer in the same Wi-Fi network."
+          }
+        }
+      }
+    }
+  }
+}

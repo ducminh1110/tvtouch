@@ -1,0 +1,62 @@
+# TVTouch Sensor (iPhone)
+
+Ứng dụng iPhone biến tivi thành màn hình cảm ứng: camera nhìn ngón tay trên màn, suy luận chạm ngay trên máy, gửi sự kiện chạm (UDP mã hoá) tới TVTouch Host. Xem `docs/SPEC.md`, `docs/AUTOFRAME.md`, `protocol/protocol.md`.
+
+## Yêu cầu
+- macOS + Xcode 16 trở lên (Swift 6), [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+- iPhone iOS 17+, có camera góc siêu rộng (khuyến nghị iPhone 11 trở lên). LiDAR là tuỳ chọn.
+- Máy tính chạy TVTouch Host cùng mạng Wi-Fi.
+
+## Cấu trúc
+- `SensorApp/` — SwiftUI (Chào mừng, Chọn máy tính, Căn chỉnh, Hiệu chuẩn, Đang chạy, Cài đặt), `AppModel`, chuỗi `Localizable.xcstrings` (vi + en).
+- `Packages/TVTouchKit/` — module: TVTouchProtocol, Transport, TouchEngine, CalibrationKit, CaptureKit, DepthKit, HandTracking, Diagnostics, ReplayCore + công cụ `tvtouch-replay`.
+- `scripts/` — sinh project, build IPA. `ExportOptions-*.plist` — mẫu xuất IPA.
+
+## Kiểm thử thư viện (macOS hoặc Linux)
+```
+cd Packages/TVTouchKit
+swift build && swift test
+swift run tvtouch-replay synth --out /tmp/session && swift run tvtouch-replay run /tmp/session
+```
+`run ... --baseline metrics.json` trả mã 1 nếu kém baseline quá 2%.
+
+## Sinh project Xcode
+```
+export TVTOUCH_BUNDLE_PREFIX=tenban     # mặc định "example" → com.example.tvtouch.sensor
+export DEVELOPMENT_TEAM=ABCDE12345      # Team ID, không ghi vào repo
+./scripts/xcodegen.sh                   # CFBundleVersion = số commit git
+open TVTouchSensor.xcodeproj
+```
+
+## Chạy trên máy bằng Apple ID miễn phí
+1. Xcode → Settings → Accounts → thêm Apple ID.
+2. Chọn target TVTouchSensor → Signing → Team = Personal Team; đổi `TVTOUCH_BUNDLE_PREFIX` thành tên riêng nếu bundle id bị trùng.
+3. Cắm iPhone, chọn thiết bị, Run. Trên iPhone: Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị → tin cậy nhà phát triển.
+4. Hồ sơ miễn phí hết hạn sau 7 ngày, phải cài lại.
+
+## IPA không ký (Sideloadly / AltStore)
+```
+./scripts/build-unsigned-ipa.sh   # → build/TVTouchSensor-unsigned.ipa
+```
+Mở Sideloadly hoặc AltStore, chọn file IPA, đăng nhập Apple ID để ký lại và cài. App không dùng entitlement đặc biệt.
+
+## IPA có ký (Ad Hoc / TestFlight, cần tài khoản trả phí)
+```
+DEVELOPMENT_TEAM=ABCDE12345 ./scripts/build-signed-ipa.sh adhoc   # method release-testing
+DEVELOPMENT_TEAM=ABCDE12345 ./scripts/build-signed-ipa.sh dev     # method debugging
+```
+UDID các iPhone phải có trong hồ sơ Ad Hoc. TestFlight: Xcode Organizer → Distribute App → App Store Connect.
+
+## Cách dùng
+1. Đặt iPhone nằm ngang dưới cạnh tivi, nghiêng ~30°, thấy đủ 4 góc màn. Dùng giá đỡ chắc.
+2. Mở Host trên máy tính → "Ghép iPhone" → trên iPhone quét mã QR (hoặc nhập mã 6 số — kém an toàn hơn QR).
+3. Màn Căn chỉnh: bấm **Tự căn khung** — app tự chọn ống kính (siêu rộng/rộng), zoom vừa khung, lấy nét, đèn xanh/vàng/đỏ cho độ phủ, độ nét, ánh sáng, góc.
+4. **Hiệu chuẩn**: tivi hiện mã QR, lưới điểm, rồi 5 dấu thập — chạm nhẹ vào từng dấu. Sai số chiếu lại phải ≤ 2 px.
+5. **Bắt đầu**: chạm nhẹ lên màn tivi. Màn hình tối giản hiện FPS, độ trễ, nhiệt độ, nút tạm dừng lớn.
+6. Nếu iPhone bị xê dịch, app tự hiệu chuẩn nhanh lại (tắt được trong Cài đặt).
+
+## Giới hạn
+- Phát hiện chạm thật dựa vào phản chiếu trên màn bóng; màn mờ chống chói tự chuyển sang "giữ yên để bấm" (hoặc gắn laser vạch Class 1/2 chiếu song song sát màn).
+- Hai ngón thẳng hàng theo hướng camera có thể che nhau. Vision có thể bỏ sót tay ở góc nhìn rất xiên.
+- iPhone nóng sẽ tự hạ 30 fps/720p; quá nóng sẽ tạm dừng.
+- Chạm nhẹ, không ấn mạnh lên tấm nền tivi.

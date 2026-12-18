@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TVTouch.Host.Injection.Windows</RootNamespace>
+    <AssemblyName>TVTouch.Host.Injection.Windows</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Host.Core/Host.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TVTouch.Host.Tests" />
+  </ItemGroup>
+</Project>

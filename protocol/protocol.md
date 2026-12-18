@@ -146,4 +146,6 @@ Toạ độ: `u16 = round(clamp(v, 0, 1) × 65535)`; `v = u16 / 65535`. Host: `p
 
 ## 6. TouchConfig
 
+`detectMode` ∈ `auto` | `touch` (bộ dò chạm thật) | `dwell` (giữ yên để bấm); giá trị lạ coi như `auto`. Host chỉ chuyển tiếp, không diễn giải.
+
 Một đối tượng JSON; mặc định chuẩn nằm ở `test-vectors/touch_config_defaults.json` và phải khớp với giá trị mặc định trong code Swift và C# (có test).

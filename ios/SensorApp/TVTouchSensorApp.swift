@@ -1,0 +1,47 @@
+import SwiftUI
+
+@main
+struct TVTouchSensorApp: App {
+    @State private var model = AppModel()
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(model)
+                .preferredColorScheme(.dark)
+        }
+        .onChange(of: scenePhase) { _, phase in model.scenePhaseChanged(phase) }
+    }
+}
+
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationStack {
+            Group {
+                switch model.screen {
+                case .welcome: WelcomeView()
+                case .hostPicker: HostPickerView()
+                case .alignment: AlignmentView()
+                case .calibration: CalibrationView()
+                case .running: RunningView()
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { model.showSettings = true } label: { Image(systemName: "gearshape") }
+                        .accessibilityLabel(Text("settings.title"))
+                }
+            }
+        }
+        .sheet(isPresented: $model.showSettings) { SettingsView() }
+        .alert(Text(model.alert?.title ?? ""), isPresented: Binding(get: { model.alert != nil }, set: { if !$0 { model.alert = nil } })) {
+            Button("common.ok") { model.alert = nil }
+        } message: {
+            Text(model.alert?.message ?? "")
+        }
+    }
+}

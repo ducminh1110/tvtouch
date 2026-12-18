@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TVTouch.Host.App</RootNamespace>
+    <AssemblyName>TVTouchHost</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/tvtouch.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Single-file: gói cả thư viện gốc (Skia, HarfBuzz) vào exe -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <NeutralLanguage>vi</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Host.Core/Host.Core.csproj" />
+    <ProjectReference Include="../Host.Overlay/Host.Overlay.csproj" />
+    <ProjectReference Include="../Host.Injection.Windows/Host.Injection.Windows.csproj" />
+    <ProjectReference Include="../Host.Injection.MacOS/Host.Injection.MacOS.csproj" />
+    <ProjectReference Include="../Host.Injection.Linux/Host.Injection.Linux.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+    <EmbeddedResource Update="Localization/Strings.resx">
+      <LogicalName>TVTouch.Host.App.Localization.Strings.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization/Strings.en.resx">
+      <LogicalName>TVTouch.Host.App.Localization.Strings.en.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="THIRD-PARTY-NOTICES.txt" LogicalName="THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
+</Project>

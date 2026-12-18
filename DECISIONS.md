@@ -35,3 +35,7 @@ Ghi lại các chỗ spec thiếu/mâu thuẫn và lựa chọn đã chốt (quy
 |---|---|---|
 | `cryptography` (Python) | `protocol/gen_test_vectors.py` (công cụ, không phát hành) | Bản cài đặt tham chiếu thứ ba, độc lập, để sinh test vectors |
 | `numpy` (Python) | như trên | Tính homography mẫu |
+
+## Chi tiết theo phần
+- Host (.NET): xem `host/DECISIONS-host.md`. Lỗ hổng spec đã chốt: `pairing` lạ → `error{no_pairing_offer}`; Host yêu cầu hiệu chuẩn lại bằng `display_changed{needsRecalibration:true}`.
+- Sensor (iOS): xem `ios/DECISIONS-ios.md` (I1–I14). `detectMode` = `auto|touch|dwell` (ghi vào protocol.md §6).

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TVTouch.Host.Tests</RootNamespace>
+    <AssemblyName>TVTouch.Host.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Host.Core/Host.Core.csproj" />
+    <ProjectReference Include="../../src/Host.Injection.Windows/Host.Injection.Windows.csproj" />
+    <ProjectReference Include="../../src/Host.Injection.MacOS/Host.Injection.MacOS.csproj" />
+    <ProjectReference Include="../../src/Host.Injection.Linux/Host.Injection.Linux.csproj" />
+  </ItemGroup>
+</Project>

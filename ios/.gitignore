@@ -1,0 +1,5 @@
+build/
+*.xcodeproj/
+SensorApp/Info.plist
+Packages/TVTouchKit/.build/
+Packages/TVTouchKit/.swiftpm/

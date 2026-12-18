@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>TVTouch Host</value></data>
+  <data name="TabHome" xml:space="preserve"><value>Home</value></data>
+  <data name="TabDevices" xml:space="preserve"><value>Devices</value></data>
+  <data name="TabDisplays" xml:space="preserve"><value>Displays</value></data>
+  <data name="TabGestures" xml:space="preserve"><value>Gestures</value></data>
+  <data name="TabDiagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="TabAbout" xml:space="preserve"><value>About</value></data>
+  <data name="StatusWaiting" xml:space="preserve"><value>Waiting for an iPhone to connect…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>Connected: {0}</value></data>
+  <data name="StatusTouchOff" xml:space="preserve"><value>Touch input is OFF</value></data>
+  <data name="StatusInjectorFailed" xml:space="preserve"><value>Input injector could not start ({0}). See README.</value></data>
+  <data name="StatusBindError" xml:space="preserve"><value>Cannot open network port: {0}</value></data>
+  <data name="PairTitle" xml:space="preserve"><value>Pair an iPhone</value></data>
+  <data name="PairQrHint" xml:space="preserve"><value>Open the TVTouch app on the iPhone and scan this QR code.</value></data>
+  <data name="PairCode" xml:space="preserve"><value>6-digit code: {0}  (changes in {1})</value></data>
+  <data name="PairCodeWeaker" xml:space="preserve"><value>The 6-digit code is weaker than the QR code: use it only if scanning is impossible; you must always approve on this computer.</value></data>
+  <data name="PairAddress" xml:space="preserve"><value>Address: {0}</value></data>
+  <data name="BtnCalibrate" xml:space="preserve"><value>Recalibrate</value></data>
+  <data name="BtnNewQr" xml:space="preserve"><value>New QR code</value></data>
+  <data name="ApproveTitle" xml:space="preserve"><value>Code pairing</value></data>
+  <data name="ApproveText" xml:space="preserve"><value>Allow iPhone «{0}» to control this computer?</value></data>
+  <data name="Allow" xml:space="preserve"><value>Allow</value></data>
+  <data name="Deny" xml:space="preserve"><value>Deny</value></data>
+  <data name="DevicesEmpty" xml:space="preserve"><value>No paired iPhones yet.</value></data>
+  <data name="DevicePaired" xml:space="preserve"><value>Paired {0:g} · Last seen {1}</value></data>
+  <data name="Never" xml:space="preserve"><value>never</value></data>
+  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Revoke" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="DisplaysPick" xml:space="preserve"><value>Choose the TV display:</value></data>
+  <data name="DisplaysInch" xml:space="preserve"><value>Screen size (inch, diagonal):</value></data>
+  <data name="DisplaysInfo" xml:space="preserve"><value>{0} · {1}×{2} px · scale {3:0.##} · {4}</value></data>
+  <data name="DisplaysPhysical" xml:space="preserve"><value>Physical size: {0:0} × {1:0} mm ({2})</value></data>
+  <data name="Primary" xml:space="preserve"><value>primary</value></data>
+  <data name="InputMode" xml:space="preserve"><value>Input mode:</value></data>
+  <data name="ModeTouch" xml:space="preserve"><value>Real touch</value></data>
+  <data name="ModeMouse" xml:space="preserve"><value>Mouse</value></data>
+  <data name="ShowRings" xml:space="preserve"><value>Show touch rings</value></data>
+  <data name="ShowKeyboard" xml:space="preserve"><value>Show virtual-keyboard button</value></data>
+  <data name="HoverCursor" xml:space="preserve"><value>Move cursor while hovering</value></data>
+  <data name="StartWithOs" xml:space="preserve"><value>Start with the computer</value></data>
+  <data name="Annotate" xml:space="preserve"><value>Annotation mode</value></data>
+  <data name="Language" xml:space="preserve"><value>Language (restart to apply):</value></data>
+  <data name="GesturesHint" xml:space="preserve"><value>Gestures are recognised on this computer; the iPhone can never ask it to run programs.</value></data>
+  <data name="GestureCol" xml:space="preserve"><value>Gesture</value></data>
+  <data name="ActionCol" xml:space="preserve"><value>Action</value></data>
+  <data name="ActionType" xml:space="preserve"><value>Action type</value></data>
+  <data name="ActionValue" xml:space="preserve"><value>Value (keys / path / URL / command)</value></data>
+  <data name="ActionArgs" xml:space="preserve"><value>Arguments</value></data>
+  <data name="Defaults" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="DiagLatency" xml:space="preserve"><value>Latency p50 {0:0} ms · p95 {1:0} ms · samples {2}</value></data>
+  <data name="DiagRates" xml:space="preserve"><value>Packets/s {0:0} · loss {1:P1} · auth failures {2} · inject errors {3}</value></data>
+  <data name="DiagSensor" xml:space="preserve"><value>iPhone: {0:0} fps · processing {1:0.0} ms · thermal {2} · battery {3:P0}</value></data>
+  <data name="DiagClock" xml:space="preserve"><value>Clock: offset {0:0.0} ms · rtt {1:0.0} ms</value></data>
+  <data name="AccuracyStart" xml:space="preserve"><value>Accuracy test (5×5)</value></data>
+  <data name="AccuracyResult" xml:space="preserve"><value>Mean error {0:0.0} mm · p95 {1:0.0} mm · max {2:0.0} mm</value></data>
+  <data name="ExportLogs" xml:space="preserve"><value>Export logs…</value></data>
+  <data name="OpenLogs" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="Record" xml:space="preserve"><value>Record touch session</value></data>
+  <data name="StopRecord" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="Exported" xml:space="preserve"><value>Exported: {0}</value></data>
+  <data name="AboutText" xml:space="preserve"><value>TVTouch Host {0}
+Turn a TV into a touch screen with an iPhone.
+.NET {1} · {2}</value></data>
+  <data name="Licenses" xml:space="preserve"><value>Third-party licenses</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Open TVTouch</value></data>
+  <data name="TrayToggle" xml:space="preserve"><value>Toggle touch (Ctrl+Alt+T)</value></data>
+  <data name="TrayToggleNoHotkey" xml:space="preserve"><value>Toggle touch</value></data>
+  <data name="TrayQuit" xml:space="preserve"><value>Quit</value></data>
+  <data name="ToastDisconnected" xml:space="preserve"><value>iPhone disconnected</value></data>
+  <data name="ToastConnected" xml:space="preserve"><value>iPhone «{0}» connected</value></data>
+  <data name="ToastMoved" xml:space="preserve"><value>iPhone moved, recalibrating</value></data>
+  <data name="ToastCalibOk" xml:space="preserve"><value>Calibration done (error {0:0.0} px)</value></data>
+  <data name="ToastCalibFail" xml:space="preserve"><value>Calibration failed: {0}</value></data>
+  <data name="ToastTouchOn" xml:space="preserve"><value>Touch input ON</value></data>
+  <data name="ToastTouchOff" xml:space="preserve"><value>Touch input OFF</value></data>
+  <data name="MacAccessibility" xml:space="preserve"><value>macOS needs Accessibility permission: System Settings › Privacy &amp; Security › Accessibility › enable TVTouch Host.</value></data>
+  <data name="LinuxUinput" xml:space="preserve"><value>Linux needs write access to /dev/uinput: install the 60-tvtouch-uinput.rules udev rule and log in again.</value></data>
+</root>

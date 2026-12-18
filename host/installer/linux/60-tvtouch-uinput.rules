@@ -1,0 +1,4 @@
+# Cho phép người dùng đang đăng nhập (uaccess) và nhóm "input" ghi /dev/uinput để TVTouch Host tạo màn cảm ứng ảo.
+# Cài: sudo cp 60-tvtouch-uinput.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+# Cần module: echo uinput | sudo tee /etc/modules-load.d/uinput.conf
+KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput", TAG+="uaccess"

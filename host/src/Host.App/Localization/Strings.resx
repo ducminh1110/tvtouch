@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>TVTouch Host</value></data>
+  <data name="TabHome" xml:space="preserve"><value>Trang chủ</value></data>
+  <data name="TabDevices" xml:space="preserve"><value>Thiết bị</value></data>
+  <data name="TabDisplays" xml:space="preserve"><value>Màn hình</value></data>
+  <data name="TabGestures" xml:space="preserve"><value>Cử chỉ</value></data>
+  <data name="TabDiagnostics" xml:space="preserve"><value>Chẩn đoán</value></data>
+  <data name="TabAbout" xml:space="preserve"><value>Giới thiệu</value></data>
+  <data name="StatusWaiting" xml:space="preserve"><value>Đang chờ iPhone kết nối…</value></data>
+  <data name="StatusConnected" xml:space="preserve"><value>Đã kết nối: {0}</value></data>
+  <data name="StatusTouchOff" xml:space="preserve"><value>Nhận chạm đang TẮT</value></data>
+  <data name="StatusInjectorFailed" xml:space="preserve"><value>Không khởi tạo được bộ tạo sự kiện ({0}). Xem README.</value></data>
+  <data name="StatusBindError" xml:space="preserve"><value>Không mở được cổng mạng: {0}</value></data>
+  <data name="PairTitle" xml:space="preserve"><value>Ghép đôi iPhone</value></data>
+  <data name="PairQrHint" xml:space="preserve"><value>Mở app TVTouch trên iPhone và quét mã QR này.</value></data>
+  <data name="PairCode" xml:space="preserve"><value>Mã 6 số: {0}  (đổi sau {1})</value></data>
+  <data name="PairCodeWeaker" xml:space="preserve"><value>Mã 6 số kém an toàn hơn QR: chỉ dùng khi không quét được, và luôn phải bấm Cho phép trên máy này.</value></data>
+  <data name="PairAddress" xml:space="preserve"><value>Địa chỉ: {0}</value></data>
+  <data name="BtnCalibrate" xml:space="preserve"><value>Hiệu chuẩn lại</value></data>
+  <data name="BtnNewQr" xml:space="preserve"><value>Tạo mã QR mới</value></data>
+  <data name="ApproveTitle" xml:space="preserve"><value>Ghép đôi bằng mã</value></data>
+  <data name="ApproveText" xml:space="preserve"><value>Cho phép iPhone «{0}» điều khiển máy này?</value></data>
+  <data name="Allow" xml:space="preserve"><value>Cho phép</value></data>
+  <data name="Deny" xml:space="preserve"><value>Từ chối</value></data>
+  <data name="DevicesEmpty" xml:space="preserve"><value>Chưa có iPhone nào được ghép.</value></data>
+  <data name="DevicePaired" xml:space="preserve"><value>Ghép lúc {0:g} · Lần cuối {1}</value></data>
+  <data name="Never" xml:space="preserve"><value>chưa</value></data>
+  <data name="Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="Revoke" xml:space="preserve"><value>Thu hồi</value></data>
+  <data name="Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Huỷ</value></data>
+  <data name="Add" xml:space="preserve"><value>Thêm</value></data>
+  <data name="Edit" xml:space="preserve"><value>Sửa</value></data>
+  <data name="Delete" xml:space="preserve"><value>Xoá</value></data>
+  <data name="DisplaysPick" xml:space="preserve"><value>Chọn màn hình tivi:</value></data>
+  <data name="DisplaysInch" xml:space="preserve"><value>Cỡ màn (inch, đường chéo):</value></data>
+  <data name="DisplaysInfo" xml:space="preserve"><value>{0} · {1}×{2} px · tỉ lệ {3:0.##} · {4}</value></data>
+  <data name="DisplaysPhysical" xml:space="preserve"><value>Kích thước thật: {0:0} × {1:0} mm ({2})</value></data>
+  <data name="Primary" xml:space="preserve"><value>màn chính</value></data>
+  <data name="InputMode" xml:space="preserve"><value>Chế độ nhập:</value></data>
+  <data name="ModeTouch" xml:space="preserve"><value>Cảm ứng thật</value></data>
+  <data name="ModeMouse" xml:space="preserve"><value>Chuột</value></data>
+  <data name="ShowRings" xml:space="preserve"><value>Hiện vòng tròn điểm chạm</value></data>
+  <data name="ShowKeyboard" xml:space="preserve"><value>Hiện nút bàn phím ảo</value></data>
+  <data name="HoverCursor" xml:space="preserve"><value>Di chuột khi ngón lơ lửng</value></data>
+  <data name="StartWithOs" xml:space="preserve"><value>Khởi động cùng máy</value></data>
+  <data name="Annotate" xml:space="preserve"><value>Chế độ vẽ chú thích</value></data>
+  <data name="Language" xml:space="preserve"><value>Ngôn ngữ (khởi động lại để áp dụng):</value></data>
+  <data name="GesturesHint" xml:space="preserve"><value>Cử chỉ do máy này nhận dạng; iPhone không thể ra lệnh chạy chương trình.</value></data>
+  <data name="GestureCol" xml:space="preserve"><value>Cử chỉ</value></data>
+  <data name="ActionCol" xml:space="preserve"><value>Hành động</value></data>
+  <data name="ActionType" xml:space="preserve"><value>Loại hành động</value></data>
+  <data name="ActionValue" xml:space="preserve"><value>Giá trị (phím / đường dẫn / URL / lệnh)</value></data>
+  <data name="ActionArgs" xml:space="preserve"><value>Tham số</value></data>
+  <data name="Defaults" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="DiagLatency" xml:space="preserve"><value>Độ trễ p50 {0:0} ms · p95 {1:0} ms · mẫu {2}</value></data>
+  <data name="DiagRates" xml:space="preserve"><value>Gói/giây {0:0} · mất gói {1:P1} · lỗi xác thực {2} · lỗi tạo sự kiện {3}</value></data>
+  <data name="DiagSensor" xml:space="preserve"><value>iPhone: {0:0} fps · xử lý {1:0.0} ms · nhiệt {2} · pin {3:P0}</value></data>
+  <data name="DiagClock" xml:space="preserve"><value>Đồng hồ: lệch {0:0.0} ms · rtt {1:0.0} ms</value></data>
+  <data name="AccuracyStart" xml:space="preserve"><value>Bài kiểm tra độ chính xác (5×5)</value></data>
+  <data name="AccuracyResult" xml:space="preserve"><value>Sai số TB {0:0.0} mm · p95 {1:0.0} mm · lớn nhất {2:0.0} mm</value></data>
+  <data name="ExportLogs" xml:space="preserve"><value>Xuất log…</value></data>
+  <data name="OpenLogs" xml:space="preserve"><value>Mở thư mục log</value></data>
+  <data name="Record" xml:space="preserve"><value>Ghi phiên chạm</value></data>
+  <data name="StopRecord" xml:space="preserve"><value>Dừng ghi</value></data>
+  <data name="Exported" xml:space="preserve"><value>Đã xuất: {0}</value></data>
+  <data name="AboutText" xml:space="preserve"><value>TVTouch Host {0}
+Biến tivi thành màn cảm ứng bằng iPhone.
+.NET {1} · {2}</value></data>
+  <data name="Licenses" xml:space="preserve"><value>Giấy phép thư viện</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Mở TVTouch</value></data>
+  <data name="TrayToggle" xml:space="preserve"><value>Bật/tắt nhận chạm (Ctrl+Alt+T)</value></data>
+  <data name="TrayToggleNoHotkey" xml:space="preserve"><value>Bật/tắt nhận chạm</value></data>
+  <data name="TrayQuit" xml:space="preserve"><value>Thoát</value></data>
+  <data name="ToastDisconnected" xml:space="preserve"><value>Mất kết nối iPhone</value></data>
+  <data name="ToastConnected" xml:space="preserve"><value>iPhone «{0}» đã kết nối</value></data>
+  <data name="ToastMoved" xml:space="preserve"><value>iPhone bị xê dịch, đang hiệu chuẩn lại</value></data>
+  <data name="ToastCalibOk" xml:space="preserve"><value>Hiệu chuẩn xong (sai số {0:0.0} px)</value></data>
+  <data name="ToastCalibFail" xml:space="preserve"><value>Hiệu chuẩn thất bại: {0}</value></data>
+  <data name="ToastTouchOn" xml:space="preserve"><value>Đã BẬT nhận chạm</value></data>
+  <data name="ToastTouchOff" xml:space="preserve"><value>Đã TẮT nhận chạm</value></data>
+  <data name="MacAccessibility" xml:space="preserve"><value>macOS cần quyền Trợ năng: System Settings › Privacy &amp; Security › Accessibility › bật TVTouch Host.</value></data>
+  <data name="LinuxUinput" xml:space="preserve"><value>Linux cần quyền ghi /dev/uinput: cài quy tắc udev 60-tvtouch-uinput.rules rồi đăng nhập lại.</value></data>
+</root>

@@ -1,0 +1,102 @@
+# XcodeGen spec for the TVTouch Sensor app. Generate with scripts/xcodegen.sh (sets the build number).
+# Environment: DEVELOPMENT_TEAM (optional, never committed), TVTOUCH_BUNDLE_PREFIX (default "example"),
+# TVTOUCH_BUILD_NUMBER (git commit count, exported by scripts/xcodegen.sh).
+name: TVTouchSensor
+options:
+  bundleIdPrefix: com.${TVTOUCH_BUNDLE_PREFIX}
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: vi
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: ${TVTOUCH_BUILD_NUMBER}
+    DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
+    CODE_SIGN_STYLE: Automatic
+packages:
+  TVTouchKit:
+    path: Packages/TVTouchKit
+targets:
+  TVTouchSensor:
+    type: application
+    platform: iOS
+    sources:
+      - path: SensorApp
+    dependencies:
+      - package: TVTouchKit
+        product: TVTouchProtocol
+      - package: TVTouchKit
+        product: Transport
+      - package: TVTouchKit
+        product: TouchEngine
+      - package: TVTouchKit
+        product: CalibrationKit
+      - package: TVTouchKit
+        product: CaptureKit
+      - package: TVTouchKit
+        product: DepthKit
+      - package: TVTouchKit
+        product: HandTracking
+      - package: TVTouchKit
+        product: Diagnostics
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.${TVTOUCH_BUNDLE_PREFIX}.tvtouch.sensor
+        PRODUCT_NAME: TVTouchSensor
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        INFOPLIST_KEY_CFBundleDisplayName: TVTouch
+    info:
+      path: SensorApp/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: vi
+        CFBundleLocalizations: [vi, en]
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        NSCameraUsageDescription: "TVTouch dùng camera để nhìn ngón tay chạm lên màn tivi. Hình ảnh chỉ xử lý trên iPhone, không gửi đi."
+        NSLocalNetworkUsageDescription: "TVTouch tìm và kết nối với TVTouch Host trên máy tính trong cùng mạng Wi-Fi."
+        NSBonjourServices: [_tvtouch._tcp, _tvtouch._udp]
+        UIRequiredDeviceCapabilities: [arm64, still-camera]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+  TVTouchSensorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/SensorAppTests]
+    dependencies:
+      - target: TVTouchSensor
+      - package: TVTouchKit
+        product: TVTouchProtocol
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.${TVTOUCH_BUNDLE_PREFIX}.tvtouch.sensor.tests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  TVTouchSensor:
+    build:
+      targets:
+        TVTouchSensor: all
+    test:
+      targets:
+        - TVTouchSensorTests
+        - package: TVTouchKit/TVTouchProtocolTests
+        - package: TVTouchKit/TransportTests
+        - package: TVTouchKit/CalibrationKitTests
+        - package: TVTouchKit/TouchEngineTests
+        - package: TVTouchKit/HandTrackingTests
+        - package: TVTouchKit/CaptureKitTests
+        - package: TVTouchKit/DepthKitTests
+        - package: TVTouchKit/DiagnosticsTests
+        - package: TVTouchKit/ReplayCoreTests
+    archive:
+      config: Release

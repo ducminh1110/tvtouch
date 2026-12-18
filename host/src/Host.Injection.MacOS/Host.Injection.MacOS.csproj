@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TVTouch.Host.Injection.MacOS</RootNamespace>
+    <AssemblyName>TVTouch.Host.Injection.MacOS</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Host.Core/Host.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TVTouch.Host.Tests" />
+  </ItemGroup>
+</Project>
