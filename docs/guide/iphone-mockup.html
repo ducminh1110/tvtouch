@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#888;font-family:-apple-system,"SF Pro Text","Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.ph{width:844px;height:390px;margin:20px;border-radius:44px;overflow:hidden;position:relative;background:#f2f2f7;color:#000;font-size:15px}
+.dark{background:#000;color:#fff}
+.notch{position:absolute;left:0;top:120px;width:30px;height:150px;background:#000;border-radius:0 18px 18px 0;z-index:9}
+.nav{height:52px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;position:relative}
+.nav .r{position:absolute;right:28px;color:#007aff;font-weight:400}.nav .l{position:absolute;left:48px;color:#007aff;font-weight:400}
+.form{padding:0 48px 0 60px;overflow:hidden;height:338px}
+.sec{color:#6d6d72;font-size:12.5px;text-transform:uppercase;margin:14px 16px 6px}
+.grp{background:#fff;border-radius:10px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:.5px solid #c6c6c8;min-height:44px}.row:last-child{border:none}
+.blue{color:#007aff}.sub{color:#8e8e93;font-size:13px}.foot{color:#6d6d72;font-size:12.5px;margin:6px 16px}
+.sw{width:51px;height:31px;border-radius:16px;background:#34c759;position:relative}.sw:after{content:"";position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003}
+.sw.off{background:#e9e9ea}.sw.off:after{right:auto;left:2px}
+.seg{display:flex;background:#e3e3e8;border-radius:8px;padding:2px;font-size:13px}.seg span{flex:1;text-align:center;padding:5px 10px;border-radius:7px}.seg .on{background:#fff;box-shadow:0 1px 3px #0002;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px}
+.bp{background:#007aff;color:#fff}.bb{background:#007aff22;color:#007aff}.bg{background:#7676801f;color:#007aff}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-2px}
+.ico{display:inline-block;width:22px;text-align:center;color:#007aff;margin-right:12px}
+</style></head><body>
+
+<!-- 1 Welcome -->
+<div class="ph" id="s1"><div class="notch"></div>
+<div style="display:flex;height:100%;padding:28px 48px 24px 70px;gap:36px">
+ <div style="flex:1"><div style="font-size:28px;font-weight:700;margin-bottom:18px">Đặt iPhone</div>
+ <div style="display:grid;gap:14px;font-size:15px;line-height:1.3">
+  <div><span class="ico">▭</span>Đặt iPhone nằm ngang ở cạnh dưới tivi, camera sau hướng lên mặt màn.</div>
+  <div><span class="ico">∠</span>Góc gợi ý: nghiêng khoảng 30°, cách tivi 40–80 cm, nhìn thấy cả 4 góc màn.</div>
+  <div><span class="ico">🔒</span>Dùng giá đỡ chắc chắn; xê dịch máy sẽ cần hiệu chuẩn lại.</div>
+  <div><span class="ico">☝</span>Chạm nhẹ lên màn tivi — không ấn mạnh.</div></div>
+ <div style="margin-top:22px"><span class="btn bp" style="padding:12px 40px">Tiếp tục</span></div></div>
+ <svg width="300" height="330" viewBox="0 0 300 330"><rect x="20" y="10" width="260" height="170" rx="6" fill="#1c1c1e"/><rect x="28" y="18" width="244" height="154" fill="#3a3a3c"/><rect x="140" y="180" width="20" height="40" fill="#1c1c1e"/>
+ <line x1="20" y1="250" x2="280" y2="250" stroke="#c7c7cc" stroke-width="2"/>
+ <g transform="translate(150 238) rotate(-30)"><rect x="-40" y="-9" width="80" height="18" rx="5" fill="#007aff"/><circle cx="-28" cy="0" r="4" fill="#fff"/></g>
+ <path d="M150 238 L40 30 M150 238 L262 30" stroke="#007aff" stroke-dasharray="5 5" fill="none" opacity=".6"/>
+ <text x="190" y="285" font-size="22" fill="#007aff" font-weight="600">≈30°</text>
+ <text x="40" y="315" font-size="13" fill="#8e8e93">40–80 cm, nhìn thấy cả 4 góc</text></svg>
+</div></div>
+
+<!-- 2 Host picker -->
+<div class="ph" id="s2"><div class="notch"></div><div class="nav">Chọn máy tính<span class="r">⚙︎</span></div><div class="form">
+<div style="display:flex;gap:20px"><div style="flex:1">
+<div class="sec">Trạng thái</div><div class="grp"><div class="row">Chưa kết nối<span class="sub">●</span></div></div>
+<div class="sec">Máy đã ghép đôi</div><div class="grp"><div class="row"><span>PC-PHONGKHACH <span class="sub">· windows</span></span><span class="blue">Kết nối</span></div></div>
+<div class="sec">Tìm thấy trong mạng</div><div class="grp"><div class="row"><span>PC-PHONGKHACH <span class="sub">192.168.1.20</span></span><span class="sub">✓</span></div><div class="row"><span>MacBook-cua-An <span class="sub">192.168.1.31</span></span><span class="blue">Nhập mã</span></div></div>
+</div><div style="flex:1">
+<div class="sec">&nbsp;</div><div class="grp"><div class="row blue"><span><span class="ico">⌗</span>Quét mã QR ghép đôi</span><span class="sub">›</span></div></div>
+<div class="foot">Mở TVTouch Host trên máy tính, chọn “Ghép iPhone” rồi quét mã hiện ra.</div>
+<div class="sec">Nhập IP thủ công</div><div class="grp"><div class="row"><span class="sub">192.168.1.20</span><span class="blue">Kết nối</span></div></div>
+<div class="foot">Ghép bằng mã 6 số kém an toàn hơn quét mã QR. Chỉ dùng trong mạng tin cậy.</div>
+</div></div></div></div>
+
+<!-- 3 Alignment -->
+<div class="ph dark" id="s3"><div class="notch"></div>
+<div style="display:flex;gap:16px;padding:16px 16px 16px 48px;height:100%">
+ <div style="width:510px;height:287px;margin-top:35px;border-radius:8px;overflow:hidden;position:relative;background:linear-gradient(#5b5246,#2e2a25 60%,#3b352e)">
+  <div style="position:absolute;left:60px;top:20px;width:390px;height:225px;background:#111;border-radius:4px;transform:perspective(500px) rotateX(18deg);transform-origin:50% 100%;box-shadow:0 0 0 6px #0a0a0a">
+   <img src="../tvframe.png" style="width:100%;height:100%;display:block"></div>
+  <svg style="position:absolute;inset:0" width="510" height="287"><polygon points="82,52 428,52 450,246 60,246" fill="none" stroke="#30d158" stroke-width="2"/></svg>
+  <div style="position:absolute;left:8px;bottom:6px;font:11px monospace;color:#fff9">LIVE · 1920×1080 · 60 fps</div></div>
+ <div style="width:240px;display:grid;gap:10px;align-content:start;padding-top:18px;font-size:15px">
+  <div style="font-weight:600;font-size:17px">PC-PHONGKHACH</div>
+  <div><span class="dot" style="background:#30d158"></span>Độ phủ</div><div><span class="dot" style="background:#30d158"></span>Độ nét</div>
+  <div><span class="dot" style="background:#30d158"></span>Ánh sáng</div><div><span class="dot" style="background:#ffd60a"></span>Góc</div>
+  <div style="font-size:12px;color:#ffd60a">Xoay iPhone sang trái</div>
+  <div style="font:12px ui-monospace,monospace;color:#aaa">Ống kính: Góc rộng · zoom 1.38×</div>
+  <span class="btn" style="background:#ffffff1f;color:#0a84ff;justify-content:center">⌖ Tự căn khung</span>
+  <span class="btn bp" style="justify-content:center">◎ Hiệu chuẩn</span>
+  <span style="color:#0a84ff;text-align:center">Bắt đầu</span></div></div></div>
+
+<!-- 4 Calibration -->
+<div class="ph" id="s4"><div class="notch"></div>
+<div style="padding:36px 80px;display:grid;gap:14px">
+<div style="font-size:28px;font-weight:700">Hiệu chuẩn</div>
+<div style="display:flex;gap:28px;font-size:14px;color:#8e8e93">
+ <span style="color:#34c759">✓ Tự căn khung</span><span style="color:#34c759">✓ Lấy nét</span><span style="color:#34c759">✓ Phơi sáng</span><span style="color:#34c759">✓ QR góc</span><span style="color:#000;font-weight:600">● Dò điểm lượt 2/3</span><span>Chạm dấu thập</span><span>Lưu</span></div>
+<div style="height:6px;background:#e5e5ea;border-radius:3px"><div style="width:62%;height:100%;background:#007aff;border-radius:3px"></div></div>
+<div style="font-size:17px">Dò điểm lượt 2/3</div>
+<div style="display:flex;gap:40px;font:15px ui-monospace,monospace"><span>Sai số chiếu lại: 0.84 px</span><span>Điểm tìm thấy: 24</span></div>
+<div class="foot" style="margin:0">Khi dấu thập hiện lên, chạm nhẹ vào tâm và giữ yên một chút.</div>
+<div style="display:flex;gap:12px"><span class="btn bg">Quay lại</span></div></div></div>
+
+<!-- 5 Running -->
+<div class="ph dark" id="s5" style="background:#050505"><div class="notch"></div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:18px;color:#ffffffb0">
+ <div style="display:flex;gap:28px;font:15px ui-monospace,monospace"><span>60 fps</span><span>xử lý 9.8 ms</span><span>trễ 54 ms</span><span>🌡 bình thường</span></div>
+ <div style="width:150px;height:150px;border-radius:50%;background:#1c1c1e;display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff">❚❚</div>
+ <div style="font-size:15px">Tạm dừng</div>
+ <div style="font-size:13px;color:#ffffff70">Chạm nhẹ, không ấn mạnh lên màn tivi.</div>
+ <span style="color:#ff453a">Dừng</span></div></div>
+
+<!-- 6 Settings -->
+<div class="ph" id="s6"><div class="notch"></div><div class="nav">Cài đặt<span class="r" style="font-weight:600">Xong</span></div>
+<div class="form" style="display:flex;gap:20px"><div style="flex:1">
+<div class="sec">Cảm ứng</div><div class="grp">
+ <div class="row" style="display:block">Độ nhạy chạm: 0.50<div style="height:4px;background:#e5e5ea;border-radius:2px;margin-top:12px;position:relative"><div style="width:50%;height:100%;background:#007aff"></div><div style="position:absolute;left:calc(50% - 13px);top:-11px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004"></div></div></div>
+ <div class="row" style="display:block">Chế độ nhập<div class="seg" style="margin-top:8px"><span class="on">Tự động</span><span>Chạm thật</span><span>Giữ yên để bấm</span></div></div>
+ <div class="row">Có laser vạch<span class="sw off"></span></div></div>
+<div class="foot">Chạm nhẹ để không làm hỏng tấm nền tivi.</div></div>
+<div style="flex:1"><div class="sec">Camera</div><div class="grp">
+ <div class="row">Chế độ nhanh (720p 120 fps)<span class="sw off"></span></div>
+ <div class="row">Dùng LiDAR<span class="sw off"></span></div>
+ <div class="row">Tự căn khung (zoom/ống kính)<span class="sw"></span></div>
+ <div class="row">Tự hiệu chuẩn lại khi xê dịch<span class="sw"></span></div></div>
+<div class="sec">Gỡ lỗi</div><div class="grp"><div class="row">Lớp phủ gỡ lỗi<span class="sw off"></span></div><div class="row blue">⇪ Xuất log</div></div></div></div></div>
+</body></html>

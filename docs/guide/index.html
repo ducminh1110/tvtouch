@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVTouch — hướng dẫn sử dụng</title>
+<meta name="claude:search" content="Hướng dẫn sử dụng TVTouch: biến tivi thành màn hình cảm ứng bằng iPhone đặt dưới mép tivi và app Host trên máy tính. Trang có ảnh chụp giao diện Host, lớp phủ hiệu chuẩn trên tivi và mô phỏng các màn hình app iPhone, kèm các bước cài đặt, ghép đôi, căn khung, hiệu chuẩn, cử chỉ và xử lý sự cố. Dạng tài liệu người dùng / user guide có ảnh minh hoạ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#4a5560,#a9b3bd);--line:light-dark(#e3e7eb,#2a323a);--card:light-dark(#f5f7f9,#171d23);--y:#ffd84a;--yk:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+html{scroll-padding-top:72px}
+main,header .in,nav .in{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:22px 0 6px}
+p,li{max-width:70ch}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+header{padding:40px 0 28px}
+.lead{font-size:18px;color:var(--mut);margin:0 0 24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center}
+.hero figure{margin:0}
+img{max-width:100%;height:auto;display:block;border-radius:10px}
+.shot{border:1px solid var(--line);background:#fff}
+.ph{border-radius:26px}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;max-width:none}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--yk);font-weight:800;display:grid;place-items:center}
+.key{background:var(--y);color:var(--yk);border-radius:12px;padding:18px 20px;font-weight:600}
+.key b{font-size:28px;display:block;line-height:1.1}
+.card{background:var(--card);border-radius:12px;padding:18px 20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.cmd{position:relative;background:var(--card);border-radius:10px;padding:14px 16px;margin:10px 0}
+.cmd button{position:absolute;top:8px;right:8px;font:600 13px Manrope,sans-serif;padding:8px 12px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cmd button:focus-visible{outline:2px solid var(--y)}
+.cmd pre{margin:0;padding-right:70px}
+.note{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--y);color:var(--yk);border-color:var(--y)}
+.tabs button:focus-visible{outline:2px solid var(--ink)}
+.pane[hidden]{display:none}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="in">
+<h1>TVTouch: chạm vào tivi để điều khiển máy tính</h1>
+<p class="lead">Dựng iPhone dưới mép tivi, mở app, bấm Hiệu chuẩn. Ngón tay trên màn tivi thành cảm ứng thật trên Windows và Linux, hoặc chuột, cuộn và zoom trên macOS. Không có video nào rời iPhone; chỉ toạ độ đi qua Wi-Fi.</p>
+<div class="hero">
+<figure><img class="ph" src="img/iphone-3.webp" alt="Màn hình Căn chỉnh trên iPhone: xem trước camera thấy tivi với 4 mã QR, khung xanh bao màn hình, đèn trạng thái độ phủ, độ nét, ánh sáng, góc và nút Tự căn khung, Hiệu chuẩn" width="1688" height="780"><figcaption>iPhone · Căn chỉnh: tự chọn ống kính, tự zoom cho tivi vừa khung (mô phỏng theo code SwiftUI)</figcaption></figure>
+<figure><img class="shot" src="img/host-0.webp" alt="Trang chủ TVTouch Host: đã kết nối iPhone, mã QR ghép đôi, mã 6 số và nút Hiệu chuẩn lại" width="1200" height="995"><figcaption>Máy tính · Trang chủ TVTouch Host (ảnh chụp thật)</figcaption></figure>
+</div>
+</div></header>
+
+<nav aria-label="Mục lục"><div class="in">
+<a href="#cai-dat">Cài đặt</a><a href="#ghep-doi">Ghép đôi</a><a href="#dat-iphone">Đặt iPhone</a><a href="#hieu-chuan">Hiệu chuẩn</a><a href="#su-dung">Sử dụng</a><a href="#cu-chi">Cử chỉ</a><a href="#host">Trang Host</a><a href="#cai-dat-app">Cài đặt app</a><a href="#su-co">Sự cố</a><a href="#thu-nghiem">Thử không cần iPhone</a>
+</div></nav>
+
+<main>
+<section id="tong-quan">
+<div class="four">
+<div class="key"><b>&lt; 2 phút</b>lắp đặt: dựng máy, mở app, hiệu chuẩn</div>
+<div class="card"><b style="font-size:24px">≤ 10 giây</b><br>hiệu chuẩn tự động bằng mẫu hiện trên tivi</div>
+<div class="card"><b style="font-size:24px">2 điểm chạm</b><br>cùng lúc với một iPhone (5 với hai iPhone, bản 1.2)</div>
+<div class="card"><b style="font-size:24px">60–120 Hz</b><br>gói chạm mã hoá ChaCha20-Poly1305 trong LAN</div>
+</div>
+<p class="note">Đây là mục tiêu của spec bản 1.0. Ảnh Host là ảnh chụp thật trên Linux; ảnh iPhone là bản mô phỏng dựng từ code SwiftUI và chuỗi tiếng Việt của app, vì app iOS chưa được build trên máy Mac. Độ chính xác và độ trễ chưa đo trên tivi thật.</p>
+</section>
+
+<section id="cai-dat">
+<h2>1. Cài đặt hai phần mềm</h2>
+<p>Cần: iPhone 12 trở lên (iOS 17+), tivi 32–85 inch nối máy tính qua HDMI, iPhone và máy tính cùng mạng Wi-Fi (khuyên băng 5 GHz).</p>
+<div class="tabs" role="tablist" aria-label="Nền tảng">
+<button role="tab" id="t-win" aria-selected="true" aria-controls="p-win">Windows</button>
+<button role="tab" id="t-mac" aria-selected="false" aria-controls="p-mac">macOS</button>
+<button role="tab" id="t-lin" aria-selected="false" aria-controls="p-lin">Linux</button>
+<button role="tab" id="t-ios" aria-selected="false" aria-controls="p-ios">iPhone</button>
+</div>
+<div class="pane" id="p-win" role="tabpanel" aria-labelledby="t-win">
+<ol class="steps"><li><span>Chạy bộ cài <b>TVTouchHostSetup.exe</b> (Inno Setup) hoặc chạy thẳng <b>TVTouchHost.exe</b>. Chưa ký số nên SmartScreen sẽ cảnh báo: bấm <i>More info → Run anyway</i>.</span></li>
+<li><span>Cho phép tường lửa mở cổng TCP 47800 và UDP 47801 trong mạng <b>Private</b>.</span></li>
+<li><span>Cảm ứng đa điểm thật qua <code>InjectTouchInput</code>: chạm, kéo, vuốt, chụm, xoay, cử chỉ cạnh màn hình. Không chạm được vào cửa sổ chạy quyền Administrator (giới hạn UIPI của bản 1.0).</span></li></ol>
+<div class="cmd"><button type="button" data-copy>Copy</button><pre><code>cd host
+dotnet publish src/Host.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o out/win</code></pre></div>
+</div>
+<div class="pane" id="p-mac" role="tabpanel" aria-labelledby="t-mac" hidden>
+<ol class="steps"><li><span>Mở <b>TVTouch Host.dmg</b>, kéo app vào Applications.</span></li>
+<li><span>Lần đầu chạy, app xin quyền <b>Accessibility</b> (Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Trợ năng). Mỗi lần đổi chữ ký app phải cấp lại.</span></li>
+<li><span>macOS không có màn cảm ứng: một ngón là chuột trái, hai ngón là cuộn mượt, chụm là Cmd+/Cmd−, giữ yên 600 ms là chuột phải.</span></li></ol>
+<div class="cmd"><button type="button" data-copy>Copy</button><pre><code>cd host
+dotnet publish src/Host.App -c Release -r osx-arm64 --self-contained -o out/mac
+bash installer/macos/build-dmg.sh out/mac out/installer</code></pre></div>
+</div>
+<div class="pane" id="p-lin" role="tabpanel" aria-labelledby="t-lin" hidden>
+<ol class="steps"><li><span>Cài gói .deb; gói kèm luật udev cấp quyền <code>/dev/uinput</code>. Đăng xuất rồi đăng nhập lại để quyền có hiệu lực (nếu chưa, Host báo lỗi màu cam như ảnh trang chủ).</span></li>
+<li><span>Trên X11, gán thiết bị cảm ứng ảo vào đúng màn tivi bằng <code>xinput map-to-output</code>.</span></li></ol>
+<div class="cmd"><button type="button" data-copy>Copy</button><pre><code>sudo apt install ./tvtouch-host_1.0.0_amd64.deb
+xinput map-to-output "TVTouch Virtual Touch" HDMI-1</code></pre></div>
+</div>
+<div class="pane" id="p-ios" role="tabpanel" aria-labelledby="t-ios" hidden>
+<p>Chưa phát hành App Store. Chọn một cách cài:</p>
+<table class="stack"><thead><tr><th>Cách</th><th>Cần gì</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>xtool (Linux/WSL)</td><td>Xcode.xip tải bằng Apple ID, iPhone cắm USB</td><td><code>xtool setup</code> rồi <code>xtool dev</code> trong thư mục <code>ios</code></td></tr>
+<tr><td>IPA không ký + Sideloadly/AltStore</td><td>IPA từ GitHub Actions (workflow <code>ios.yml</code>)</td><td>Ký lại bằng Apple ID miễn phí, hết hạn sau 7 ngày</td></tr>
+<tr><td>Xcode trên Mac</td><td>Mac + Xcode 16</td><td><code>./scripts/xcodegen.sh</code>, mở project, Run</td></tr>
+<tr><td>Ad Hoc / TestFlight</td><td>Tài khoản Apple Developer trả phí</td><td><code>./scripts/build-signed-ipa.sh adhoc</code></td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="ghep-doi">
+<h2>2. Ghép đôi iPhone với máy tính</h2>
+<div class="two">
+<div>
+<ol class="steps">
+<li><span>Mở TVTouch Host. Trang chủ hiện <b>mã QR ghép đôi</b> và <b>mã 6 số</b>.</span></li>
+<li><span>Trên iPhone, màn <b>Chọn máy tính</b>: bấm <i>Quét mã QR ghép đôi</i> và hướng camera vào mã. Đây là cách mặc định và an toàn nhất; mỗi mã QR chỉ dùng một lần.</span></li>
+<li><span>Không quét được: chọn máy trong danh sách <i>Tìm thấy trong mạng</i> → <i>Nhập mã</i> 6 số. Host luôn hỏi lại "Cho phép iPhone «tên» điều khiển máy này?". Mã 6 số kém an toàn hơn QR và đổi mỗi 5 phút.</span></li>
+<li><span>Không thấy máy trong danh sách: gõ IP trong mục <i>Nhập IP thủ công</i>.</span></li>
+<li><span>Lần sau chỉ cần bấm <i>Kết nối</i> ở <i>Máy đã ghép đôi</i>; mất Wi-Fi thì app tự nối lại trong khoảng 3 giây.</span></li>
+</ol>
+</div>
+<figure><img class="ph" src="img/iphone-2.webp" alt="Màn hình Chọn máy tính trên iPhone: trạng thái, máy đã ghép đôi, máy tìm thấy trong mạng, nút quét mã QR và nhập IP" width="1688" height="780" loading="lazy"><figcaption>iPhone · Chọn máy tính (mô phỏng)</figcaption></figure>
+</div>
+</section>
+
+<section id="dat-iphone">
+<h2>3. Đặt iPhone và tự căn khung</h2>
+<div class="two">
+<figure><img class="ph" src="img/iphone-1.webp" alt="Màn hình Đặt iPhone: hình minh hoạ iPhone nằm ngang dưới tivi nghiêng khoảng 30 độ" width="1688" height="780" loading="lazy"><figcaption>iPhone · Đặt iPhone (mô phỏng)</figcaption></figure>
+<div>
+<ol class="steps">
+<li><span>Đặt iPhone nằm ngang ở cạnh dưới tivi, camera sau hướng lên mặt màn, nghiêng khoảng 30°, cách 40–80 cm. Dùng giá đỡ chắc chắn.</span></li>
+<li><span>Màn <b>Căn chỉnh</b>: tivi hiện 4 mã QR và viền caro. Bấm <b>Tự căn khung</b>: app tự chọn ống siêu rộng hoặc góc rộng, zoom cho tivi chiếm phần lớn khung hình (không vượt mức làm mờ ảnh), lấy nét và khoá phơi sáng.</span></li>
+<li><span>Cả 4 đèn xanh là sẵn sàng. Đèn <b>Góc</b> vàng kèm gợi ý "Xoay iPhone sang trái/phải": tivi đang lệch tâm khung nên zoom bị giới hạn. Báo "iPhone quá gần": lùi máy ra.</span></li>
+</ol>
+<div class="card"><b>Vì sao không zoom tuỳ ý?</b> Camera ảo của iPhone tự đổi ống kính và không cho khoá tiêu cự, làm hỏng hiệu chuẩn. TVTouch dùng một ống kính vật lý, khoá zoom và nét sau khi căn; mọi thay đổi sau đó đều tự hiệu chuẩn lại.</div>
+</div>
+</div>
+</section>
+
+<section id="hieu-chuan">
+<h2>4. Hiệu chuẩn trong khoảng 10 giây</h2>
+<p>Bấm <b>Hiệu chuẩn</b>. Host phủ đen màn tivi và lần lượt hiện các mẫu dưới đây; iPhone nhìn thấy và tính ma trận chuyển từ ảnh camera sang toạ độ màn hình. Đừng đứng chắn trước tivi trong lúc này.</p>
+<div class="four">
+<figure><img class="shot" src="img/tv-frame.webp" alt="Mẫu frame: 4 mã QR ở 4 góc và viền caro trắng đen quanh mép màn" width="1200" height="675" loading="lazy"><figcaption>1 · Khung: căn khung và lấy nét</figcaption></figure>
+<figure><img class="shot" src="img/tv-qr.webp" alt="Mẫu QR: 4 mã QR ở 4 góc trên nền đen" width="1200" height="675" loading="lazy"><figcaption>2 · 4 mã QR: homography thô từ 16 góc</figcaption></figure>
+<figure><img class="shot" src="img/tv-dotson.webp" alt="Mẫu chấm: lưới 6 nhân 4 chấm trắng trên nền đen" width="1200" height="675" loading="lazy"><figcaption>3 · 24 chấm bật/tắt 3 lượt: tinh chỉnh dưới pixel</figcaption></figure>
+<figure><img class="shot" src="img/tv-crosses.webp" alt="Mẫu chạm thử: 5 dấu cộng ở 4 góc và giữa màn" width="1200" height="675" loading="lazy"><figcaption>4 · Chạm nhẹ lần lượt 5 dấu cộng</figcaption></figure>
+</div>
+<div class="two" style="margin-top:22px">
+<figure><img class="ph" src="img/iphone-4.webp" alt="Màn hình Hiệu chuẩn trên iPhone: các bước đã xong, đang dò điểm lượt 2 trên 3, sai số chiếu lại 0,84 px, 24 điểm tìm thấy" width="1688" height="780" loading="lazy"><figcaption>iPhone · Hiệu chuẩn (mô phỏng, số liệu minh hoạ)</figcaption></figure>
+<div>
+<p><b>Đạt</b> khi sai số chiếu lại ≤ 2 px và tìm thấy ít nhất 20/24 chấm. Không đạt, app nói rõ lý do và cách sửa:</p>
+<table class="stack"><thead><tr><th>Lý do</th><th>Cách sửa</th></tr></thead><tbody>
+<tr><td>Thiếu sáng</td><td>Tăng độ sáng tivi hoặc bật đèn phòng</td></tr>
+<tr><td>Bị che</td><td>Dời người, vật ra khỏi trước màn</td></tr>
+<tr><td>Ngoài khung</td><td>Bấm Tự căn khung hoặc lùi iPhone</td></tr>
+<tr><td>Nhoè</td><td>Lau camera, kiểm tra giá đỡ</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+
+<section id="su-dung">
+<h2>5. Sử dụng hằng ngày</h2>
+<div class="two">
+<div>
+<figure><img class="ph" src="img/iphone-5.webp" alt="Màn hình Đang chạy: nền đen, 60 fps, xử lý 9,8 ms, trễ 54 ms, nút tạm dừng lớn" width="1688" height="780" loading="lazy"><figcaption>iPhone · Đang chạy: màn tối, độ sáng thấp (mô phỏng, số liệu minh hoạ)</figcaption></figure>
+<figure style="margin-top:16px"><img class="shot" src="img/tv-rings.webp" alt="Lớp phủ trên tivi: vòng tròn xanh tại vị trí ngón tay và nút bàn phím ảo ở góc dưới phải" width="1200" height="675" loading="lazy"><figcaption>Tivi · Vòng tròn tại điểm chạm và nút bàn phím ảo (ảnh chụp thật khi kéo bằng iPhone giả lập)</figcaption></figure>
+</div>
+<div>
+<h3>Ba chế độ nhập</h3>
+<table class="stack"><thead><tr><th>Chế độ</th><th>Cách bấm</th><th>Hợp với</th></tr></thead><tbody>
+<tr><td>Tự động</td><td>Chạm thật nếu thấy phản chiếu ngón tay trên màn; sau 10 giây không thấy thì tự chuyển sang Giữ yên để bấm</td><td>Mặc định</td></tr>
+<tr><td>Chạm thật</td><td>Chạm nhẹ lên màn</td><td>Tivi màn bóng</td></tr>
+<tr><td>Giữ yên để bấm</td><td>Ngón là con trỏ; giữ yên 600 ms là bấm, giữ thêm 600 ms là bắt đầu kéo</td><td>Tivi màn mờ chống chói, luôn dùng được</td></tr>
+</tbody></table>
+<h3>Mẹo</h3>
+<ul>
+<li>Chạm nhẹ, không ấn mạnh lên tấm nền LCD/OLED.</li>
+<li>Có đèn laser vạch (Class 1 hoặc 2, chiếu song song sát màn, không hướng vào mắt): bật <i>Có laser vạch</i> để nhận chạm chắc hơn.</li>
+<li>Tạm dừng nhận chạm nhanh: <b>Ctrl+Alt+T</b> trên Windows, hoặc menu ở khay hệ thống.</li>
+<li>iPhone tự xử lý nhiệt: nóng thì hạ 30 fps 720p, quá nóng thì tạm dừng. Nên cắm sạc và tháo ốp.</li>
+<li>Bị xê dịch: app tự nhả mọi điểm chạm, hiệu chuẩn nhanh lại bằng 4 mã QR (dưới 2 giây). Tivi báo "iPhone bị xê dịch, đang hiệu chuẩn lại".</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="cu-chi">
+<h2>6. Cử chỉ</h2>
+<p>Trên Windows và Linux, mọi cử chỉ cảm ứng gốc của hệ điều hành đều dùng được (kéo, vuốt, chụm, xoay). Ngoài ra Host tự nhận các cử chỉ nhiều ngón sau, chạy hành động rồi nuốt các điểm chạm đó để không gửi trùng:</p>
+<table class="stack"><thead><tr><th>Cử chỉ</th><th>Mặc định</th><th>Đổi được thành</th></tr></thead><tbody>
+<tr><td>3 ngón vuốt lên</td><td>Task View (Windows) · Mission Control (macOS)</td><td>Phím tắt, mở app, mở URL, chạy lệnh</td></tr>
+<tr><td>3 ngón vuốt xuống</td><td>Hiện desktop</td><td>như trên</td></tr>
+<tr><td>2 ngón chạm</td><td>Chuột phải (chế độ Chuột)</td><td>như trên</td></tr>
+<tr><td>4 ngón vuốt lên</td><td>Trình mở app: lưới ô lớn cho tivi phòng khách</td><td>như trên</td></tr>
+<tr><td>3 ngón vuốt ngang</td><td>Xoá nét vẽ chú thích</td><td>—</td></tr>
+</tbody></table>
+<p class="note">Hành động mạnh (chạy lệnh, mở app) chỉ định nghĩa được trên máy tính; iPhone không thể yêu cầu Host chạy lệnh.</p>
+</section>
+
+<section id="host">
+<h2>7. Các trang của TVTouch Host</h2>
+<div class="three">
+<figure><img class="shot" src="img/host-1.webp" alt="Trang Thiết bị: iPhone đã ghép với nút Đổi tên và Thu hồi" width="1200" height="995" loading="lazy"><figcaption><b>Thiết bị</b>: đổi tên hoặc thu hồi iPhone đã ghép; thu hồi sẽ ngắt phiên ngay</figcaption></figure>
+<figure><img class="shot" src="img/host-2.webp" alt="Trang Màn hình: chọn màn tivi, cỡ inch, chế độ nhập, tuỳ chọn vòng tròn, bàn phím ảo, vẽ chú thích, khởi động cùng máy, ngôn ngữ" width="1200" height="995" loading="lazy"><figcaption><b>Màn hình</b>: chọn tivi, nhập cỡ inch (để đổi đúng mm), Cảm ứng thật hay Chuột, các tuỳ chọn lớp phủ</figcaption></figure>
+<figure><img class="shot" src="img/host-3.webp" alt="Trang Cử chỉ: bảng cử chỉ và hành động, form sửa" width="1200" height="995" loading="lazy"><figcaption><b>Cử chỉ</b>: thêm, sửa, xoá, khôi phục mặc định</figcaption></figure>
+<figure><img class="shot" src="img/host-4.webp" alt="Trang Chẩn đoán: độ trễ p50 p95, gói mỗi giây, mất gói, lệch đồng hồ, biểu đồ độ trễ, nút bài kiểm tra độ chính xác 5 nhân 5" width="1200" height="995" loading="lazy"><figcaption><b>Chẩn đoán</b>: độ trễ, mất gói, lệch đồng hồ; bài kiểm tra độ chính xác 25 mục tiêu</figcaption></figure>
+<figure><img class="shot" src="img/host-5.webp" alt="Trang Giới thiệu: phiên bản và giấy phép thư viện" width="1200" height="995" loading="lazy"><figcaption><b>Giới thiệu</b>: phiên bản, giấy phép thư viện</figcaption></figure>
+<div class="card"><b>Khay hệ thống</b><p>Đóng cửa sổ thì Host chạy tiếp ở khay: trạng thái kết nối, bật/tắt nhận chạm, hiệu chuẩn lại, mở cài đặt, thoát.</p><p class="note">Ảnh chụp trên Linux trong máy ảo không có <code>/dev/uinput</code> và không có thông tin EDID, nên cỡ màn hiện 0 và kích thước là ước lượng 96 dpi; trên máy thật hãy nhập cỡ inch tivi.</p></div>
+</div>
+</section>
+
+<section id="cai-dat-app">
+<h2>8. Cài đặt trên iPhone</h2>
+<div class="two">
+<figure><img class="ph" src="img/iphone-6.webp" alt="Màn hình Cài đặt: độ nhạy chạm, chế độ nhập, laser, chế độ nhanh, LiDAR, tự căn khung, tự hiệu chuẩn lại, lớp phủ gỡ lỗi, xuất log" width="1688" height="780" loading="lazy"><figcaption>iPhone · Cài đặt (mô phỏng)</figcaption></figure>
+<table class="stack"><thead><tr><th>Mục</th><th>Tác dụng</th></tr></thead><tbody>
+<tr><td>Độ nhạy chạm</td><td>Cao hơn: nhận chạm dễ hơn nhưng dễ chạm ảo hơn</td></tr>
+<tr><td>Chế độ nhanh</td><td>720p 120 fps: trễ thấp hơn, máy nóng hơn</td></tr>
+<tr><td>Dùng LiDAR</td><td>Chỉ máy Pro; bỏ qua người đi phía sau. Bản hiện tại mới có phần tính toán, chưa nối camera độ sâu</td></tr>
+<tr><td>Tự căn khung</td><td>Tự chọn ống kính và zoom trước khi hiệu chuẩn</td></tr>
+<tr><td>Tự hiệu chuẩn lại</td><td>Khi iPhone bị xê dịch hơn 4 px</td></tr>
+<tr><td>Xuất log</td><td>Log JSON không chứa ảnh hay bí mật ghép đôi</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="su-co">
+<h2>9. Xử lý sự cố</h2>
+<table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân thường gặp</th><th>Cách xử lý</th></tr></thead><tbody>
+<tr><td>iPhone không thấy máy tính</td><td>Khác mạng, chặn mDNS, tường lửa</td><td>Cùng Wi-Fi, mở cổng 47800/47801, dùng Nhập IP thủ công</td></tr>
+<tr><td>Tivi báo "Mất kết nối iPhone"</td><td>Wi-Fi rớt, app vào nền</td><td>Mở lại app; Host đã tự nhả mọi điểm chạm sau 250 ms nên không bị kẹt kéo</td></tr>
+<tr><td>Chạm lệch vị trí</td><td>iPhone xê dịch, sai cỡ tivi</td><td>Hiệu chuẩn lại; nhập đúng cỡ inch ở trang Màn hình</td></tr>
+<tr><td>Không nhận chạm, chỉ có con trỏ</td><td>Màn mờ, không có phản chiếu</td><td>Dùng Giữ yên để bấm, hoặc thêm laser vạch</td></tr>
+<tr><td>Chạm ảo khi tay gần màn</td><td>Độ nhạy cao</td><td>Giảm độ nhạy chạm</td></tr>
+<tr><td>Linux: lỗi uinput</td><td>Chưa có quyền ghi /dev/uinput</td><td>Cài luật udev kèm gói, đăng nhập lại</td></tr>
+<tr><td>macOS: không điều khiển được</td><td>Chưa cấp quyền Accessibility</td><td>Cấp lại quyền Trợ năng cho TVTouch Host</td></tr>
+</tbody></table>
+</section>
+
+<section id="thu-nghiem">
+<h2>10. Thử Host không cần iPhone</h2>
+<p>Bộ công cụ trong <code>tools/</code> giả lập iPhone qua đúng giao thức mã hoá. Chạy Host với cờ <code>--print-pairing-uri</code> để in liên kết ghép đôi, rồi:</p>
+<div class="cmd"><button type="button" data-copy>Copy</button><pre><code>pip install cryptography
+python3 tools/sensor-sim/sensor_sim.py pair --uri "tvtouch://pair?h=192.168.1.20:47800&amp;id=...&amp;k=..."
+python3 tools/sensor-sim/sensor_sim.py run tap:0.5,0.5 drag:0.2,0.5,0.8,0.5,800 swipe3:up pinch:0.5,0.5,out
+python3 tools/sensor-sim/sensor_sim.py calib-demo
+python3 tools/packet-fuzzer/fuzz_udp.py --host 192.168.1.20 --count 20000</code></pre></div>
+<p class="note">Đã chạy trong lúc phát triển: Host thật nhận ghép QR, chạm, kéo, vuốt 3 ngón, tự nhả khi iPhone giả lập ngừng gửi, và vẫn sống sau 20.000 gói UDP hỏng.</p>
+</section>
+</main>
+
+<script>
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const pick = t => {
+    tabs.forEach(b => {
+      const on = b === t;
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); }
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const text = btn.nextElementSibling.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Đã chép'; }
+    catch { btn.textContent = 'Không chép được'; }
+    setTimeout(() => btn.textContent = 'Copy', 1600);
+  }));
+}
+</script>
+</body>
+</html>

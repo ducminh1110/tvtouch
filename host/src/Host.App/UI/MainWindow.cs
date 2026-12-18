@@ -1,4 +1,7 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using Avalonia.Platform;
 using TVTouch.Host.App.Localization;
 using TVTouch.Host.App.Runtime;
@@ -48,6 +51,29 @@ public sealed class MainWindow : Window
                 new TabItem { Header = L.TabAbout, Content = new AboutPage() },
             },
         };
+        var shotDir = Environment.GetEnvironmentVariable("TVTOUCH_SCREENSHOT_DIR");
+        if (!string.IsNullOrEmpty(shotDir)) _ = CaptureTabsAsync(shotDir);
+    }
+
+    /// <summary>Dev/tài liệu: chụp lần lượt mọi trang ra PNG (biến môi trường TVTOUCH_SCREENSHOT_DIR).</summary>
+    private async Task CaptureTabsAsync(string dir)
+    {
+        Directory.CreateDirectory(dir);
+        await Task.Delay(1500);
+        if (Content is not TabControl tc) return;
+        for (int i = 0; i < tc.ItemCount; i++)
+        {
+            tc.SelectedIndex = i;
+            await Task.Delay(Environment.GetEnvironmentVariable("TVTOUCH_SCREENSHOT_DELAY") is { } d ? int.Parse(d) : 1200);
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                var size = new PixelSize((int)(Bounds.Width * 2), (int)(Bounds.Height * 2));
+                using var bmp = new RenderTargetBitmap(size, new Vector(192, 192));
+                bmp.Render(this);
+                bmp.Save(Path.Combine(dir, $"host-page-{i}.png"));
+            });
+        }
+        tc.SelectedIndex = 0;
     }
 
     /// <inheritdoc />
