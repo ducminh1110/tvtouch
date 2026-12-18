@@ -7,6 +7,7 @@ public enum TVLayout {
     public static let keyRowsSymbols = ["1234567890", "-/:;()$&@\"", "#=+_*%!?',", ".\\<>[]{}"]
 
     public static func elements(_ s: TVUIState, aspect: Double) -> [TVElement] {
+        if s.setup != nil { return [] }   // the guide owns the screen (see `setupElements`)
         let a = max(0.5, aspect)
         var out: [TVElement] = []
         let u = 0.01                  // 1 % of height
@@ -139,6 +140,42 @@ public enum TVLayout {
         out.append(TVElement("kb.space", .key("␣", highlighted: false), NRect(0.05 + keyW * 1.7, y, keyW * 5.2, rowH), .key(" ")))
         out.append(TVElement("kb.enter", .key("↵", highlighted: false), NRect(0.05 + keyW * 7.0, y, keyW * 1.6, rowH), .keyEnter))
         out.append(TVElement("kb.hide", .key("⌄", highlighted: false), NRect(0.95 - keyW * 1.4, y, keyW * 1.4, rowH), .keyHide))
+        return out
+    }
+
+    /// Band the setup guide uses. It must stay clear of every calibration pattern so it can be
+    /// drawn on top of them: QR codes sit in the corners (y ≤ 0.14, x ≤ 0.09 or ≥ 0.91), dot rows at
+    /// y = 0.08, 0.36, 0.64, 0.92 (Ø 0.02·W), crosses at y = 0.1, 0.5, 0.9. y 0.15…0.33 is free.
+    public static let setupBand = NRect(0.2, 0.15, 0.6, 0.18)
+
+    /// The setup guide (placement, calibration progress, touch test, result).
+    public static func setupElements(_ setup: TVSetup) -> [TVElement] {
+        let b = setupBand
+        let line = b.h / 4
+        func row(_ i: Double, _ h: Double = line) -> NRect { NRect(b.x + 0.02, b.y + 0.012 + i * line, b.w - 0.04, h) }
+        var out = [TVElement("setup.panel", .panel, b)]
+        switch setup {
+        case .place(let n):
+            let k = max(0, min(4, n))
+            out.append(TVElement("setup.title", .title("tv.setup.place.title"), row(0)))
+            out.append(TVElement("setup.body", .label("tv.setup.place.body", verbatim: false), row(1, line * 1.5)))
+            out.append(TVElement("setup.seen", .label(String(repeating: "●", count: k) + String(repeating: "○", count: 4 - k) + "  \(k)/4", verbatim: true), row(2.6)))
+        case let .calibrating(key, f):
+            out.append(TVElement("setup.title", .title("tv.setup.calib.title"), row(0)))
+            out.append(TVElement("setup.body", .label(key, verbatim: false), row(1)))
+            out.append(TVElement("setup.progress", .progress(max(0, min(1, f))), row(2.4, line * 0.35)))
+        case let .touchTest(i, n):
+            out.append(TVElement("setup.title", .title("tv.setup.touch.title"), row(0)))
+            out.append(TVElement("setup.body", .label("tv.setup.touch.body", verbatim: false), row(1, line * 1.5)))
+            out.append(TVElement("setup.seen", .label("\(i)/\(n)", verbatim: true), row(2.6)))
+        case .done(let rms):
+            out.append(TVElement("setup.title", .title("tv.setup.done.title"), row(0)))
+            out.append(TVElement("setup.body", .label(String(format: "RMS %.1f px", rms), verbatim: true), row(1)))
+        case let .failed(hint, n):
+            out.append(TVElement("setup.title", .title("tv.setup.failed.title"), row(0)))
+            out.append(TVElement("setup.body", .label(hint, verbatim: true), row(1, line * 1.5)))
+            out.append(TVElement("setup.retry", .label("↻ \(max(0, n))s", verbatim: true), row(2.6)))
+        }
         return out
     }
 }

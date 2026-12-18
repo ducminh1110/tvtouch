@@ -2721,6 +2721,214 @@
           }
         }
       }
+    },
+    "tv.setup.place.title": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt iPhone dưới mép tivi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place the iPhone below the TV"
+          }
+        }
+      }
+    },
+    "tv.setup.place.body": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera sau hướng lên màn hình, thấy đủ 4 mã QR ở 4 góc. Tự bắt đầu khi thấy đủ."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rear camera facing the screen, all 4 corner QR codes in view. Starts by itself."
+          }
+        }
+      }
+    },
+    "tv.setup.calib.title": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang hiệu chuẩn — giữ yên iPhone, đừng che màn hình"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrating — keep the iPhone still, don't block the screen"
+          }
+        }
+      }
+    },
+    "tv.setup.step.framing": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Căn khung, lấy nét, chỉnh sáng…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Framing, focusing, exposure…"
+          }
+        }
+      }
+    },
+    "tv.setup.step.qr": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc 4 mã góc…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the corner codes…"
+          }
+        }
+      }
+    },
+    "tv.setup.step.dots": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đo lưới chấm…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring the dot grid…"
+          }
+        }
+      }
+    },
+    "tv.setup.step.fitting": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tính toán…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computing…"
+          }
+        }
+      }
+    },
+    "tv.setup.step.quick": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra vị trí iPhone…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking the iPhone position…"
+          }
+        }
+      }
+    },
+    "tv.setup.touch.title": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm nhẹ vào dấu cộng"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lightly touch the cross"
+          }
+        }
+      }
+    },
+    "tv.setup.touch.body": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm bằng một ngón, giữ khoảng nửa giây rồi nhấc lên."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One finger, hold about half a second, then lift."
+          }
+        }
+      }
+    },
+    "tv.setup.done.title": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiệu chuẩn xong — tivi đã cảm ứng được"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrated — the TV is now touchable"
+          }
+        }
+      }
+    },
+    "tv.setup.failed.title": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa hiệu chuẩn được, tự thử lại"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibration failed, retrying"
+          }
+        }
+      }
+    },
+    "tv.setup.failed.generic": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉnh lại vị trí iPhone để thấy trọn màn hình tivi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the iPhone so it sees the whole TV screen."
+          }
+        }
+      }
     }
   }
 }

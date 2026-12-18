@@ -21,6 +21,7 @@ final class TVDisplayModel {
 
     var ui = TVUIState() { didSet { if ui != oldValue { relayout() } } }
     private(set) var elements: [TVElement] = []
+    private(set) var setupElements: [TVElement] = []
     var hot: String?
     var rings: [Ring] = []
     /// Calibration pattern on screen (nil = normal content).
@@ -32,7 +33,10 @@ final class TVDisplayModel {
 
     init() { relayout() }
 
-    func relayout() { elements = TVLayout.elements(ui, aspect: aspect) }
+    func relayout() {
+        elements = TVLayout.elements(ui, aspect: aspect)
+        setupElements = ui.setup.map(TVLayout.setupElements) ?? []
+    }
 
     func remotePictureSize(_ w: Int, _ h: Int) {
         let r = TVInputRouter.fit(width: w, height: h, aspect: aspect)

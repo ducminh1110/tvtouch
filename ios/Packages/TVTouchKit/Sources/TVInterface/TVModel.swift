@@ -50,6 +50,8 @@ public struct TVElement: Sendable, Equatable {
         case item(String, subtitle: String, selected: Bool)
         case key(String, highlighted: Bool)
         case ball
+        /// 0…1 progress bar.
+        case progress(Double)
     }
     public var id: String
     public var kind: Kind
@@ -120,6 +122,19 @@ public struct TVKeyboardState: Sendable, Equatable {
     public init(target: Target) { self.target = target }
 }
 
+/// First-run guide shown on the TV while it cannot be touched yet (no calibration).
+public enum TVSetup: Sendable, Equatable {
+    /// Waiting for the iPhone to be placed: the TV shows the 4 QR corners, `cornersSeen` of them are in view.
+    case place(cornersSeen: Int)
+    /// Calibration running; `stepKey` is a localization key.
+    case calibrating(stepKey: String, fraction: Double)
+    /// Touch the highlighted cross (`index` of `of`).
+    case touchTest(index: Int, of: Int)
+    case done(rmsPx: Double)
+    /// Calibration failed: `hint` is already localized text; retrying in `retryIn` seconds.
+    case failed(hint: String, retryIn: Int)
+}
+
 /// Everything the TV interface shows (pure value, rendered by the app, laid out by `TVLayout`).
 public struct TVUIState: Sendable, Equatable {
     public enum Panel: Sendable, Equatable { case none, menu, settings, computers, form }
@@ -137,6 +152,8 @@ public struct TVUIState: Sendable, Equatable {
     public var realTouchActive = false
     /// Form validation message key.
     public var errorKey: String?
+    /// Non-nil while the TV guides placement and calibration (the normal interface is hidden).
+    public var setup: TVSetup?
     public init() {}
 
     public var isModal: Bool { panel != .none || keyboard != nil }
@@ -145,7 +162,7 @@ public struct TVUIState: Sendable, Equatable {
         a.panel == b.panel && a.ballCenter == b.ballCenter && a.keyboard == b.keyboard && a.form == b.form
             && a.computers == b.computers && a.settings == b.settings && a.statusKey == b.statusKey
             && a.connectedName == b.connectedName && a.remoteConnected == b.remoteConnected && a.paused == b.paused
-            && a.realTouchActive == b.realTouchActive && a.errorKey == b.errorKey
+            && a.realTouchActive == b.realTouchActive && a.errorKey == b.errorKey && a.setup == b.setup
     }
 }
 

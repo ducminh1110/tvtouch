@@ -66,6 +66,8 @@ final class AppModel {
     // AirPlay / external TV — see AppModel+TV.swift
     var tvActive = false
     var tvRouter = TVInputRouter(aspect: 16.0 / 9)
+    /// The TV placement + calibration guide (AppModel+TV).
+    var tvSetupTask: Task<Void, Never>?
     let tv = TVDisplayModel.shared
 
     // Settings
@@ -347,7 +349,7 @@ final class AppModel {
         await pipeline.releaseAll()
         var rng = SystemRandomNumberGenerator()
         let outcome = await cs.runFull(nonce: CalibrationSession.makeNonce(using: &rng), keepFraming: keepFraming) { [weak self] p in
-            Task { @MainActor in self?.calibProgress = p }
+            Task { @MainActor in self?.calibProgress = p; self?.tvCalibrationProgress(p) }
         }
         await sender?.setCalibrating(false)
         switch outcome {

@@ -1,6 +1,7 @@
 import XCTest
 import TVTouchProtocol
 @testable import TVInterface
+import CalibrationKit
 
 final class TVInterfaceTests: XCTestCase {
     private func pt(_ id: UInt8, _ s: TouchPointState, _ x: Double, _ y: Double) -> TouchPointRecord {
@@ -127,5 +128,30 @@ final class TVInterfaceTests: XCTestCase {
         let dots = PatternLayout.build(CalibShow(pattern: .dots, on: false, nonce: "x", points: [NormalizedPoint(x: 0.5, y: 0.5)]), width: 100, height: 100)
         XCTAssertEqual(dots.count, 1)  // background only
         XCTAssertFalse(PatternLayout.checker(width: 1920, height: 1080).isEmpty)
+    }
+
+    func testSetupGuideHidesInterfaceAndAvoidsPatterns() {
+        var s = TVUIState()
+        s.setup = .place(cornersSeen: 2)
+        XCTAssertTrue(TVLayout.elements(s, aspect: 16.0 / 9).isEmpty)
+        let band = TVLayout.setupBand
+        // Clear of the QR corners, the dot rows and the crosses (with their size at 16:9).
+        let a = 16.0 / 9
+        for y in CalibrationPattern.dotYs {
+            let r = 0.02 * a / 2
+            XCTAssertTrue(y + r < band.y || y - r > band.y + band.h, "dot row \(y)")
+        }
+        for p in TouchOffsetTable.crossPoints {
+            let half = 0.04 * a / 2
+            XCTAssertTrue(p.y + half < band.y || p.y - half > band.y + band.h, "cross \(p)")
+        }
+        XCTAssertGreaterThan(band.y, 0.02 + 0.12)
+        for step in [TVSetup.place(cornersSeen: 3), .calibrating(stepKey: "k", fraction: 0.5), .touchTest(index: 1, of: 5),
+                     .done(rmsPx: 0.8), .failed(hint: "x", retryIn: 3)] {
+            for e in TVLayout.setupElements(step) {
+                XCTAssertGreaterThanOrEqual(e.frame.y, band.y - 1e-9, "\(step) \(e.id)")
+                XCTAssertLessThanOrEqual(e.frame.y + e.frame.h, band.y + band.h + 1e-9, "\(step) \(e.id)")
+            }
+        }
     }
 }

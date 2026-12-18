@@ -81,7 +81,7 @@ let package = Package(
         .testTarget(name: "DepthKitTests", dependencies: ["TVTouchTestSupport", "DepthKit", "CalibrationKit"], swiftSettings: swift6),
         .testTarget(name: "ReplayCoreTests", dependencies: ["TVTouchTestSupport", "ReplayCore", "CalibrationKit", "TouchEngine"], swiftSettings: swift6),
         .testTarget(name: "DirectControlTests", dependencies: ["DirectControl", "CalibrationKit", "TVTouchProtocol"], swiftSettings: swift6),
-        .testTarget(name: "TVInterfaceTests", dependencies: ["TVInterface", "TVTouchProtocol"], swiftSettings: swift6),
+        .testTarget(name: "TVInterfaceTests", dependencies: ["TVInterface", "TVTouchProtocol", "CalibrationKit"], swiftSettings: swift6),
         .testTarget(name: "DiagnosticsTests", dependencies: ["TVTouchTestSupport", "Diagnostics", "TouchEngine", "TVTouchProtocol"], swiftSettings: swift6),
     ]
 )

@@ -294,10 +294,15 @@ python3 tools/packet-fuzzer/fuzz_udp.py --host 192.168.1.20 --count 20000</code>
 <p>iPhone vừa phát hình máy tính lên tivi qua AirPlay, vừa làm cảm biến chạm. Tivi hiện giao diện riêng của TVTouch, tự co giãn theo cỡ tivi, và mọi thao tác đều bấm thẳng trên tivi.</p>
 <ol>
 <li>Trên iPhone: màn chào → biểu tượng AirPlay (hoặc Trung tâm điều khiển → Phản chiếu màn hình) → chọn tivi hoặc Apple TV.</li>
-<li>Đặt iPhone dưới mép tivi. App tự căn khung và tự hiệu chuẩn bằng mẫu vẽ lên tivi, khoảng 10 giây.</li>
+<li>App nhận ra tivi ngay khi AirPlay kết nối. Tivi hiện <b>"Đặt iPhone dưới mép tivi"</b> cùng 4 mã QR ở 4 góc, kèm số góc camera đang thấy (●●●○ 3/4). Bạn chỉ cần dựng iPhone; thấy đủ 4 góc là tự bắt đầu, không bấm gì.</li>
+<li>Hiệu chuẩn chạy ngay trên tivi: thanh tiến trình, lưới chấm, rồi chạm nhẹ lần lượt vào 5 dấu cộng. Nếu lỗi, tivi ghi lý do và tự thử lại sau 5 giây. Lần sau, nếu iPhone không bị xê dịch, app chỉ kiểm tra nhanh trong khoảng 2 giây rồi dùng lại hồ sơ cũ.</li>
 <li>Chạm trên tivi để chọn máy tính, hoặc <b>Thêm máy tính</b> rồi gõ IP, tài khoản, mật khẩu bằng bàn phím trên tivi.</li>
 <li>Dùng như màn cảm ứng thật: chạm, kéo thả, vuốt, chụm, xoay. Nút nổi mở menu cài đặt, đổi máy, bàn phím, hiệu chuẩn lại.</li>
 </ol>
+<figure><img src="img/tv-setup-place.webp" alt="Tivi hướng dẫn đặt iPhone, đã thấy 3/4 góc" loading="lazy"><figcaption>Vừa AirPlay: tivi hướng dẫn đặt iPhone, đếm số góc QR camera thấy.</figcaption></figure>
+<figure><img src="img/tv-setup-calib.webp" alt="Đang hiệu chuẩn với lưới chấm" loading="lazy"><figcaption>Hiệu chuẩn trên tivi: khung hướng dẫn nằm ở dải trống, không đè lên chấm.</figcaption></figure>
+<figure><img src="img/tv-setup-touch.webp" alt="Chạm thử vào dấu cộng" loading="lazy"><figcaption>Chạm thử 5 dấu cộng để bù độ lệch ngón tay.</figcaption></figure>
+<figure><img src="img/tv-setup-failed.webp" alt="Hiệu chuẩn lỗi, tự thử lại" loading="lazy"><figcaption>Lỗi thì ghi rõ lý do và tự thử lại.</figcaption></figure>
 <figure><img src="img/tv-ui-home.webp" alt="Tivi khi chưa kết nối: danh sách máy tính và nút nổi" loading="lazy"><figcaption>Chưa kết nối: chọn máy tính ngay trên tivi.</figcaption></figure>
 <figure><img src="img/tv-ui-form.webp" alt="Thêm máy tính bằng bàn phím trên tivi" loading="lazy"><figcaption>Thêm máy: gõ bằng bàn phím trên tivi. Mật khẩu hiện dấu chấm và không lưu trong giao diện.</figcaption></figure>
 <figure><img src="img/tv-ui-running.webp" alt="Đang điều khiển máy tính, vòng tròn tại hai ngón tay" loading="lazy"><figcaption>Đang dùng: vòng tròn xanh dưới mỗi ngón, nút nổi ở góc.</figcaption></figure>

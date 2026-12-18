@@ -63,7 +63,7 @@ Màn chào → **Điều khiển trực tiếp qua RDP** → nhập IP, cổng (
 
 ## Tivi qua AirPlay (không cần máy tính nối HDMI)
 1. Màn chào → biểu tượng AirPlay (hoặc Trung tâm điều khiển → Phản chiếu màn hình) → chọn tivi/Apple TV. Tivi hiện giao diện riêng của TVTouch, không phải bản phản chiếu điện thoại.
-2. Đặt iPhone dưới mép tivi như thường lệ. App tự căn khung và tự hiệu chuẩn bằng mẫu vẽ lên tivi (khoảng 10 giây); hồ sơ được lưu theo độ phân giải tivi.
+2. Tivi tự hiện hướng dẫn "Đặt iPhone dưới mép tivi" và số góc QR camera đang thấy. Đủ 4 góc là tự hiệu chuẩn ngay trên tivi (tiến trình, lưới chấm, chạm thử 5 dấu cộng); lỗi thì ghi lý do và tự thử lại. Hồ sơ được lưu theo độ phân giải tivi và dùng lại nếu iPhone không bị xê dịch.
 3. Trên tivi: chọn máy tính đã lưu hoặc **Thêm máy tính** và gõ IP / tài khoản / mật khẩu bằng bàn phím ảo trên tivi. Máy tính được yêu cầu desktop đúng độ phân giải tivi.
 4. Dùng như màn cảm ứng thật: chạm, kéo, vuốt, chụm, xoay (MS-RDPEI). **Nút nổi** (kéo đi đâu cũng được) mở menu: Cài đặt (chế độ chạm, độ nhạy, cảm ứng thật, vòng tròn, con trỏ lơ lửng, chế độ nhanh), Đổi máy tính, Bàn phím (gõ vào máy tính), Hiệu chuẩn lại, Tạm dừng, Ngắt kết nối.
 - Cần máy tính có RDP server (Windows Pro/Enterprise/Server, Linux xrdp / GNOME Remote Desktop, macOS qua phần mềm RDP server bên thứ ba). Không cần cài TVTouch Host.

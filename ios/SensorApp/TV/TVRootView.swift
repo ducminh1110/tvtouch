@@ -43,6 +43,12 @@ struct TVRootView: View {
                 if let p = tv.pattern {
                     CalibrationPatternView(show: p, sizePx: tv.sizePx).frame(width: W, height: H)
                 }
+                // Setup guide: drawn over the patterns, inside a band they never use (TVLayout.setupBand).
+                ForEach(tv.setupElements, id: \.id) { e in
+                    TVElementView(element: e, hot: false, H: H)
+                        .frame(width: e.frame.w * W, height: e.frame.h * H)
+                        .offset(x: e.frame.x * W, y: e.frame.y * H)
+                }
             }
             .frame(width: W, height: H)
             .clipped()
@@ -63,6 +69,11 @@ private struct TVElementView: View {
         switch element.kind {
         case .scrim:
             Color.black.opacity(0.45)
+        case .panel where element.id.hasPrefix("setup."):
+            // Opaque: a material would blur the calibration dots around it into the camera's
+            // on/off difference image.
+            RoundedRectangle(cornerRadius: H * 0.02).fill(Color(white: 0.1))
+                .overlay(RoundedRectangle(cornerRadius: H * 0.02).stroke(.white.opacity(0.25)))
         case .panel:
             RoundedRectangle(cornerRadius: H * 0.02).fill(.ultraThinMaterial)
                 .overlay(RoundedRectangle(cornerRadius: H * 0.02).stroke(.white.opacity(0.15)))
@@ -72,6 +83,7 @@ private struct TVElementView: View {
         case let .label(key, verbatim):
             Group { if verbatim { Text(verbatim: key) } else { Text(LocalizedStringKey(key)) } }
                 .font(font).foregroundStyle(.white.opacity(0.85))
+                .lineLimit(2).minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         case let .button(key, icon, style):
             HStack(spacing: H * 0.012) {
@@ -145,6 +157,13 @@ private struct TVElementView: View {
                 .overlay(Circle().stroke(.white.opacity(0.8), lineWidth: H * 0.004).padding(H * 0.012))
                 .overlay(Circle().fill(.white.opacity(hot ? 0.5 : 0.25)).padding(H * 0.022))
                 .shadow(radius: H * 0.01)
+        case .progress(let v):
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(.white.opacity(0.2))
+                    Capsule().fill(Color.cyan).frame(width: g.size.width * v)
+                }
+            }
         }
     }
 
