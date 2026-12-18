@@ -19,11 +19,19 @@ final class TVSceneDelegate: UIResponder, UIWindowSceneDelegate {
         window = w
         let n = ws.screen.nativeBounds.size
         let px = CGSize(width: max(n.width, n.height), height: min(n.width, n.height))   // TVs are landscape
-        Task { @MainActor in AppModel.current?.tvConnected(sizePx: px) }
+        // The TV scene can connect before the main scene has built AppModel (mirroring already
+        // on at launch): leave the size for AppModel.init to pick up.
+        tv.pendingConnectSize = px
+        Task { @MainActor in
+            guard let app = AppModel.current else { return }
+            tv.pendingConnectSize = nil
+            app.tvConnected(sizePx: px)
+        }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
         window = nil
+        TVDisplayModel.shared.pendingConnectSize = nil
         Task { @MainActor in AppModel.current?.tvDisconnected() }
     }
 }
@@ -40,27 +48,46 @@ final class TVAppDelegate: NSObject, UIApplicationDelegate {
 }
 
 /// iOS 27+: "your app receives a scene with the windowExternalDisplayNonInteractive role only
-/// after it registers a scene accessory" — `UISceneAccessory.externalNonInteractive` registered
-/// on a view controller of the main interface (same Apple article). Compiled only with an SDK
-/// that has the API (Xcode 27, Swift 6.3 or later).
+/// after it registers a scene accessory" — without it iOS 27 just mirrors the phone on the TV
+/// (Apple, "Presenting content on a connected display").
+///
+/// The CI builds with the iOS 26 SDK (Xcode 26.6), which has no `UISceneAccessory`, so the
+/// registration goes through the Objective-C runtime with the documented Objective-C names:
+/// `+[UISceneAccessory externalNonInteractiveSceneAccessoryWithConfiguration:]` and
+/// `-[UIViewController registerSceneAccessory:]` (iOS 27.0). On iOS 16–26 the classes do not
+/// exist and `TVAppDelegate` supplies the scene as before. Replace with the Swift API
+/// (`registerSceneAccessory(.externalNonInteractive(sceneConfiguration:))`) once CI has Xcode 27.
 struct TVAccessoryRegistrar: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController { RegistrarController() }
     func updateUIViewController(_ vc: UIViewController, context: Context) {}
 
     final class RegistrarController: UIViewController {
+        /// The `UISceneAccessoryRegistration`; kept for as long as this controller lives.
         private var registration: AnyObject?
+
         override func viewDidLoad() {
             super.viewDidLoad()
             view.isUserInteractionEnabled = false
-            // TODO(iOS 27 SDK): the SDK in Xcode 26 has no UISceneAccessory, and no compiler
-            // version check tells the SDKs apart (DECISIONS.md D2). When building with the iOS 27
-            // SDK, enable:
-            //   if #available(iOS 27, *) {
-            //       let configuration = UISceneConfiguration(name: nil, sessionRole: .windowExternalDisplayNonInteractive)
-            //       configuration.delegateClass = TVSceneDelegate.self
-            //       registration = registerSceneAccessory(UISceneAccessory.externalNonInteractive(sceneConfiguration: configuration))
-            //   }
-            _ = registration
+            guard #available(iOS 27, *) else { return }
+            let configuration = UISceneConfiguration(name: nil, sessionRole: .windowExternalDisplayNonInteractive)
+            configuration.delegateClass = TVSceneDelegate.self
+            guard let cls = NSClassFromString("UISceneAccessory") as AnyObject? else {
+                Self.log("UISceneAccessory missing")
+                return
+            }
+            let make = NSSelectorFromString("externalNonInteractiveSceneAccessoryWithConfiguration:")
+            let register = NSSelectorFromString("registerSceneAccessory:")
+            guard cls.responds(to: make), responds(to: register),
+                  let accessory = cls.perform(make, with: configuration)?.takeUnretainedValue() else {
+                Self.log("scene accessory selectors missing")
+                return
+            }
+            registration = perform(register, with: accessory)?.takeUnretainedValue()
+            Self.log(registration == nil ? "registerSceneAccessory returned nil" : "registered")
+        }
+
+        private static func log(_ msg: String) {
+            Task { @MainActor in AppModel.current?.logger.log("info", "tv_accessory", ["state": .string(msg)]) }
         }
     }
 }

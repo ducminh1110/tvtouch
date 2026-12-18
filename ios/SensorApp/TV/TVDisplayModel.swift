@@ -15,6 +15,8 @@ final class TVDisplayModel {
 
     /// An external display scene is connected.
     var connected = false
+    /// TV size waiting for `AppModel` (the TV scene connected first).
+    var pendingConnectSize: CGSize?
     /// TV size in pixels (the external screen's native size).
     var sizePx = CGSize(width: 1920, height: 1080)
     var aspect: Double { Double(sizePx.width) / Double(max(1, sizePx.height)) }

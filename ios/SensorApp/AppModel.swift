@@ -112,6 +112,10 @@ final class AppModel {
         }
         observeSystem()
         AppModel.current = self
+        if let px = tv.pendingConnectSize {
+            tv.pendingConnectSize = nil
+            tvConnected(sizePx: px)
+        }
     }
 
     // MARK: Discovery / connection
