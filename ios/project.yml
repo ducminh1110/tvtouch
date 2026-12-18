@@ -23,7 +23,9 @@ packages:
   # Needs Swift 6.2 / Xcode 26. See DECISIONS.md "RDPKit".
   RDPKit:
     url: https://github.com/steelbrain/RDPKit.git
-    from: 0.10.0
+    # Pinned to the main-branch commit whose API this app uses (custom dynamic channels,
+    # RDPDynamicChannelSession); tag 0.10.0 predates them. Move to the next tag that has them.
+    revision: c646ce7213f726ac8188d215ae17b5f56d1fe424
 targets:
   TVTouchSensor:
     type: application

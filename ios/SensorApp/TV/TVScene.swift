@@ -52,13 +52,15 @@ struct TVAccessoryRegistrar: UIViewControllerRepresentable {
         override func viewDidLoad() {
             super.viewDidLoad()
             view.isUserInteractionEnabled = false
-            #if compiler(>=6.3)
-            if #available(iOS 27, *) {
-                let configuration = UISceneConfiguration(name: nil, sessionRole: .windowExternalDisplayNonInteractive)
-                configuration.delegateClass = TVSceneDelegate.self
-                registration = registerSceneAccessory(UISceneAccessory.externalNonInteractive(sceneConfiguration: configuration))
-            }
-            #endif
+            // TODO(iOS 27 SDK): the SDK in Xcode 26 has no UISceneAccessory, and no compiler
+            // version check tells the SDKs apart (DECISIONS.md D2). When building with the iOS 27
+            // SDK, enable:
+            //   if #available(iOS 27, *) {
+            //       let configuration = UISceneConfiguration(name: nil, sessionRole: .windowExternalDisplayNonInteractive)
+            //       configuration.delegateClass = TVSceneDelegate.self
+            //       registration = registerSceneAccessory(UISceneAccessory.externalNonInteractive(sceneConfiguration: configuration))
+            //   }
+            _ = registration
         }
     }
 }

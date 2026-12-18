@@ -434,7 +434,7 @@ final class AppModel {
 
     private func act(on action: DriftAction) async {
         // Direct mode has no Host to show calibration patterns: ask for the corners again.
-        if isDirectMode, !tvActive, [.quickRecalibrate, .fullCalibrate, .reframeAndFullCalibrate].contains(action) {
+        if isDirectMode, !tvActive, Self.needsPatterns(action) {
             directNeedsCorners()
             return
         }
@@ -504,7 +504,14 @@ final class AppModel {
         Task { _ = try? await channel?.send(ConfigMessage(full: c)) }
     }
 
-    static func modelIdentifier() -> String {
+    nonisolated static func needsPatterns(_ a: DriftAction) -> Bool {
+        switch a {
+        case .quickRecalibrate, .fullCalibrate, .reframeAndFullCalibrate: true
+        default: false
+        }
+    }
+
+    nonisolated static func modelIdentifier() -> String {
         var info = utsname()
         uname(&info)
         return withUnsafeBytes(of: &info.machine) { String(decoding: $0.prefix(while: { $0 != 0 }), as: UTF8.self) }

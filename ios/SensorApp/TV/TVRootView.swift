@@ -198,9 +198,8 @@ struct CalibrationPatternView: View {
                     let quiet = Double(PatternLayout.quietModules) * module
                     ctx.fill(Path(CGRect(x: (x - quiet) * sx, y: (y - quiet) * sy, width: (side + 2 * quiet) * sx, height: (side + 2 * quiet) * sy)),
                              with: .color(.white))
-                    var c = ctx
-                    c.interpolationQuality = .none   // crisp modules
-                    c.draw(Image(decorative: img, scale: 1), in: CGRect(x: x * sx, y: y * sy, width: side * sx, height: side * sy))
+                    // Nearest-neighbour scaling keeps the modules crisp.
+                    ctx.draw(Image(decorative: img, scale: 1).interpolation(.none), in: CGRect(x: x * sx, y: y * sy, width: side * sx, height: side * sy))
                 }
             }
         }
