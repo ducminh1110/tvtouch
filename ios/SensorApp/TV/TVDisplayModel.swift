@@ -33,7 +33,32 @@ final class TVDisplayModel {
     var hasPicture = false
     let video = RemoteVideoSink()
 
-    init() { relayout() }
+    /// Diagnostics shown on the phone (AirPlay troubleshooting).
+    var accessoryState = "—"
+    private(set) var sceneEvent = "—"
+    private(set) var screenCount = 1
+    func note(_ event: String) { sceneEvent = event }
+
+    init() {
+        relayout()
+        refreshScreens()
+        for name in [UIScreen.didConnectNotification, UIScreen.didDisconnectNotification] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in
+                MainActor.assumeIsolated { TVDisplayModel.shared.refreshScreens() }
+            }
+        }
+    }
+
+    private func refreshScreens() { screenCount = UIScreen.screens.count }
+
+    /// One line for the phone: iOS version, what the TV shows, iOS 27 accessory state.
+    var diagnostics: String {
+        let what: String
+        if connected { what = "màn riêng \(Int(sizePx.width))×\(Int(sizePx.height))" }
+        else if screenCount > 1 { what = "đang phản chiếu (app chưa nhận màn riêng)" }
+        else { what = "chưa có tivi" }
+        return "iOS \(UIDevice.current.systemVersion) · \(what) · scene: \(sceneEvent) · iOS 27: \(accessoryState)"
+    }
 
     func relayout() {
         elements = TVLayout.elements(ui, aspect: aspect)

@@ -21,6 +21,7 @@ struct WelcomeView: View {
                     AirPlayButton().frame(width: 36, height: 36)
                     Text(model.tvActive ? "welcome.airplay.active" : "welcome.airplay").font(.caption)
                 }
+                Text(verbatim: TVDisplayModel.shared.diagnostics).font(.caption2).foregroundStyle(.secondary)
             }
         }
         .padding()

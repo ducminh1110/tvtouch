@@ -11,6 +11,7 @@ final class TVSceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        TVDisplayModel.shared.note("scene connected")
         guard let ws = scene as? UIWindowScene else { return }
         let w = UIWindow(windowScene: ws)
         let tv = TVDisplayModel.shared
@@ -41,9 +42,13 @@ final class TVSceneDelegate: UIResponder, UIWindowSceneDelegate {
 final class TVAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
-        let cfg = UISceneConfiguration(name: nil, sessionRole: session.role)
-        if session.role == .windowExternalDisplayNonInteractive { cfg.delegateClass = TVSceneDelegate.self }
-        return cfg
+        if session.role == .windowExternalDisplayNonInteractive {
+            let cfg = UISceneConfiguration(name: "TV", sessionRole: session.role)   // Info.plist manifest entry
+            cfg.delegateClass = TVSceneDelegate.self
+            TVDisplayModel.shared.note("scene requested")
+            return cfg
+        }
+        return UISceneConfiguration(name: nil, sessionRole: session.role)
     }
 }
 
@@ -87,6 +92,7 @@ struct TVAccessoryRegistrar: UIViewControllerRepresentable {
         }
 
         private static func log(_ msg: String) {
+            Task { @MainActor in TVDisplayModel.shared.accessoryState = msg }
             Task { @MainActor in AppModel.current?.logger.log("info", "tv_accessory", ["state": .string(msg)]) }
         }
     }

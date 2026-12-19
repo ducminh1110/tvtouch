@@ -78,6 +78,17 @@ targets:
         NSCameraUsageDescription: "TVTouch dùng camera để nhìn ngón tay chạm lên màn tivi. Hình ảnh chỉ xử lý trên iPhone, không gửi đi."
         NSLocalNetworkUsageDescription: "TVTouch tìm và kết nối với TVTouch Host, hoặc kết nối Remote Desktop (RDP) tới máy tính trong cùng mạng Wi-Fi."
         NSBonjourServices: [_tvtouch._tcp, _tvtouch._udp]
+        # Scene manifest: without one UIKit treats the app as not scene-based and only mirrors the
+        # phone on an AirPlay/cable display. The external-display role maps to TVSceneDelegate
+        # (Apple, "Specifying the scenes your app supports"; role key
+        # UIWindowSceneSessionRoleExternalDisplayNonInteractive, iOS 16+). The application role is
+        # left to SwiftUI.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleExternalDisplayNonInteractive:
+              - UISceneConfigurationName: TV
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).TVSceneDelegate
         UIRequiredDeviceCapabilities: [arm64, still-camera]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
   TVTouchSensorTests:
